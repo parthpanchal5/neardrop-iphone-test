@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'"
+    />
+    <title>NearDrop connection test</title>
+    <link rel="stylesheet" href="test.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Connection test</h1>
+      <p>Checks that this phone can reach your PC securely over Wi-Fi. No files are sent.</p>
+      <button id="run" type="button">Run test</button>
+      <ol id="log" aria-live="polite"></ol>
+      <p id="verdict" role="status"></p>
+    </main>
+    <script src="test.js"></script>
+  </body>
+</html>

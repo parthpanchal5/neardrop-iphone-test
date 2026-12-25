@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light dark;
+  font: 17px/1.45 -apple-system, "Segoe UI", sans-serif;
+}
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  background: CanvasText;
+  color: Canvas;
+}
+button:disabled {
+  opacity: 0.4;
+}
+li {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+#verdict {
+  font-weight: 600;
+}

@@ -10,6 +10,23 @@ export const SOUNDS = {
     [0, 0.12, 466, 466, 0.45],
     [0.07, 0.15, 698, 698, 0.45],
   ],
+  // More tunes to choose from for a device connecting; "connected" above is the first.
+  sparkle: [
+    [0, 0.14, 784, 784, 0.36],
+    [0.07, 0.14, 988, 988, 0.36],
+    [0.14, 0.14, 1175, 1175, 0.34],
+    [0.21, 0.28, 1568, 1568, 0.32],
+  ],
+  marimba: [
+    [0, 0.16, 523, 523, 0.5],
+    [0.1, 0.16, 659, 659, 0.45],
+    [0.2, 0.3, 1047, 1047, 0.38],
+  ],
+  bell: [
+    [0, 0.5, 880, 880, 0.38],
+    [0, 0.5, 1760, 1760, 0.08],
+    [0.14, 0.42, 1319, 1319, 0.32],
+  ],
   send: [[0, 0.13, 330, 620, 0.35]],
   incoming: [
     [0, 0.16, 622, 622, 0.45],
@@ -29,6 +46,14 @@ export const SOUNDS = {
   ],
   cancel: [[0, 0.09, 294, 247, 0.35]],
 };
+
+/** The tunes on offer for a device connecting: [sound, name]. */
+export const TUNES = [
+  ["connected", "Chime"],
+  ["sparkle", "Sparkle"],
+  ["marimba", "Marimba"],
+  ["bell", "Bell"],
+];
 
 /** Renders a sound to samples: a soft mallet-like tone with a rounded attack and decay. */
 export function render(name, rate = 44100) {
@@ -73,6 +98,7 @@ export const DEFAULTS = {
   completion: true,
   calm: false,
   volume: 0.5,
+  tune: "connected",
 };
 
 const KEY = "neardrop.feedback";
@@ -132,7 +158,9 @@ export function feedback(name, key) {
   }
   try {
     if (!audio || !event.sound || !preferences[event.group] || preferences.volume <= 0) return;
-    const samples = render(event.sound, audio.sampleRate);
+    const chosen = TUNES.some(([tune]) => tune === preferences.tune);
+    const sound = name === "connectionSuccess" && chosen ? preferences.tune : event.sound;
+    const samples = render(sound, audio.sampleRate);
     const buffer = audio.createBuffer(1, samples.length, audio.sampleRate);
     buffer.copyToChannel(samples, 0);
     const source = audio.createBufferSource();

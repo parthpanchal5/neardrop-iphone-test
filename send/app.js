@@ -1,6 +1,6 @@
 import { PROTOCOL_VERSION, MAX_DATA, Sha256, control, frame, frames, messages, safeNames } from "./protocol.js";
 import { LIMIT, receive } from "./receive.js";
-import { apply, feedback, loadPreferences, savePreferences, unlock } from "./feedback.js";
+import { TUNES, apply, feedback, loadPreferences, savePreferences, unlock } from "./feedback.js";
 import { fileType } from "./filetype.js";
 import { icon } from "./icons.js";
 
@@ -692,6 +692,22 @@ for (const input of $("feedback").querySelectorAll("input")) {
     for (const name of names) preferences[name] = input.checked;
     savePreferences(preferences);
   });
+}
+// The tune for a device connecting; tapping one plays it.
+for (const [tune, name] of TUNES) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = name;
+  button.setAttribute("aria-pressed", String(preferences.tune === tune));
+  button.addEventListener("click", () => {
+    preferences.tune = tune;
+    savePreferences(preferences);
+    for (const other of $("tunes").children) {
+      other.setAttribute("aria-pressed", String(other === button));
+    }
+    feedback("connectionSuccess");
+  });
+  $("tunes").append(button);
 }
 $("more").addEventListener("click", () => $("options").showModal());
 

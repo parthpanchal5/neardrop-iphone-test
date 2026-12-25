@@ -952,3 +952,34 @@ small,
   font-weight: 100 900;
   font-display: swap;
 }
+
+/* The Send bar stays at the bottom while a long list scrolls behind it, so it needs its own solid
+   ground, edge to edge, above the rows. */
+.dock {
+  z-index: 1;
+  bottom: 0;
+  margin-inline: calc(-1 * max(1.25rem, env(safe-area-inset-left)));
+  padding: 0.75rem max(1.25rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+  background: var(--background);
+}
+.dock:not(:has(> button:not([hidden]))) {
+  display: none;
+}
+body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
+  padding-bottom: 0;
+}
+
+#tunes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 0.25rem 0.75rem;
+}
+#tunes button {
+  padding: 0;
+  font-size: 0.8125rem;
+}
+.label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}

@@ -617,12 +617,20 @@ $("cancel").addEventListener("click", () => active?.abort());
 $("again").addEventListener("click", () => (received.length ? saveScreen() : home()));
 $("reconnect").addEventListener("click", connect);
 $("retry").addEventListener("click", () => (twoWay && !listening ? connect() : home()));
-// Phones drop connections of pages in the background; come back without a new scan.
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && linked && twoWay && !listening && !active && Date.now() < closes) {
-    if (document.body.dataset.screen === "home") connect();
-  }
-});
+// Phones drop connections when the page is in the background or Wi-Fi goes away; come back without
+// a new scan. The short wait lets a dead connection report itself first.
+let returning;
+function comeBack() {
+  clearTimeout(returning);
+  returning = setTimeout(() => {
+    if (document.hidden || !linked || !twoWay || listening || active || Date.now() >= closes) return;
+    const { screen: shown } = document.body.dataset;
+    const failedToConnect = shown === "wait" && $("wait-mark").dataset.mark === "bad";
+    if (shown === "home" || failedToConnect) connect();
+  }, 1000);
+}
+document.addEventListener("visibilitychange", comeBack);
+addEventListener("online", comeBack);
 
 // Sounds and vibration. Browsers allow audio only after a tap or key press.
 addEventListener("pointerdown", unlock);

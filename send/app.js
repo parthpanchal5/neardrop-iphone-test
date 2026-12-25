@@ -54,20 +54,8 @@ function count(list) {
 
 const say = (message) => ($("status").textContent = message);
 
-/** A line in Technical details. The session code is never written there. */
-function note(message) {
-  const item = document.createElement("li");
-  item.textContent = `${new Date().toLocaleTimeString()} ${message}`;
-  $("log").append(item);
-}
-
-function fact(name, value) {
-  const term = document.createElement("dt");
-  const data = document.createElement("dd");
-  term.textContent = name;
-  data.textContent = value;
-  $("facts").append(term, data);
-}
+/** For debugging from a connected computer. The session code is never written. */
+const note = (message) => console.info(message);
 
 function screen(name) {
   const changed = document.body.dataset.screen !== name;
@@ -151,20 +139,16 @@ function home() {
   if (!linked) return;
   $("pc-name").textContent = pcName;
   const lost = twoWay && !listening;
-  $("pc-state").textContent = !twoWay ? "Ready to send to" : lost ? "Not connected to" : "Connected to";
+  $("pc-state").textContent = !twoWay ? "Ready" : lost ? "Not connected" : "Connected";
   $("pc-check").hidden = !listening;
   $("reconnect").hidden = !lost;
-  $("selected").hidden = !files.length;
-  $("selected").textContent = `Selected (${files.length}) · ${size(sum(files))}`;
+  $("choose").classList.toggle("compact", files.length > 0);
   $("send").hidden = !files.length;
-  $("send").textContent = `Send ${count(files)}`;
+  $("send").textContent = `Send ${count(files)} (${size(sum(files))})`;
   $("hint").textContent =
     !files.length && listening ? "Files sent from your PC will appear here." : "";
   $("list").replaceChildren(
     ...files.map((file) => {
-      const item = document.createElement("li");
-      const name = document.createElement("span");
-      name.textContent = file.name;
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "✕";
@@ -174,14 +158,15 @@ function home() {
         files = files.filter((other) => other !== file);
         home();
       });
-      item.append(picture(file), name, remove);
+      const item = row(picture(file), file.name, size(file.size));
+      item.append(remove);
       return item;
     }),
   );
   say(
     files.length
       ? `${count(files)} ready to send to ${pcName}.`
-      : `${$("pc-state").textContent} ${pcName}.`,
+      : `${$("pc-state").textContent}: ${pcName}.`,
   );
   screen("home");
 }
@@ -637,15 +622,19 @@ addEventListener("pointerdown", unlock);
 addEventListener("keydown", unlock);
 apply();
 const preferences = loadPreferences();
-// iPhone browsers have no vibration; do not offer a switch that does nothing.
-$("haptics").hidden = !("vibrate" in navigator);
+// One switch covers every sound.
+const SOUNDS = ["completion", "connection", "notifications", "interaction"];
+// Earlier versions had an animation switch; the system's reduced motion setting does that job.
+if (preferences.calm) {
+  preferences.calm = false;
+  savePreferences(preferences);
+}
 for (const input of $("feedback").querySelectorAll("input")) {
-  if (input.type === "range") input.value = preferences[input.name];
-  else input.checked = preferences[input.name];
+  const names = input.name === "sounds" ? SOUNDS : [input.name];
+  input.checked = names.some((name) => preferences[name]);
   input.addEventListener("change", () => {
-    preferences[input.name] = input.type === "range" ? Number(input.value) : input.checked;
+    for (const name of names) preferences[name] = input.checked;
     savePreferences(preferences);
-    if (input.type === "range") feedback("transferCompleted");
   });
 }
 $("more").addEventListener("click", () => $("options").showModal());
@@ -677,13 +666,6 @@ for (const button of document.querySelectorAll("[data-theme-choice]")) {
   });
 }
 
-fact("Browser", navigator.userAgent);
-fact("WebTransport", "WebTransport" in window ? "Available" : "Not available");
-if (linked) {
-  fact("PC address", address);
-  fact("Certificate fingerprint", `${hash.slice(0, 8)}… (rest hidden)`);
-  fact("Session code", "Hidden");
-}
 
 if (!linked) {
   wait("scan", "Scan the code on your PC", "Open NearDrop on your computer, choose “Receive from phone” and scan the code.");

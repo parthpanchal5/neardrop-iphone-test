@@ -24,6 +24,8 @@
   display: none !important;
 }
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0 auto;
   max-width: 30rem;
   min-height: 100dvh;
@@ -38,6 +40,15 @@ header {
   align-items: center;
   gap: 0.6rem;
   padding-bottom: 1.25rem;
+}
+.gear {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
+}
+#more {
+  min-width: 2.75rem;
+  padding: 0;
 }
 .logo {
   width: 1.9rem;
@@ -55,9 +66,9 @@ h1 {
 }
 h2 {
   margin: 1.5rem 0 0.75rem;
-  font-size: 1.375rem;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 h2:focus {
@@ -71,14 +82,14 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  min-height: 3.375rem;
+  min-height: 3rem;
   padding: 0 1.25rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   background: var(--card);
   color: inherit;
   font: inherit;
-  font-weight: 650;
+  font-weight: 600;
   touch-action: manipulation;
   transition: transform 0.12s;
 }
@@ -99,9 +110,8 @@ button.quiet {
   min-height: 2.75rem;
   padding: 0 0.9rem;
   border-color: transparent;
-  border-radius: 999px;
   background: transparent;
-  color: var(--muted);
+  color: inherit;
   font-size: 0.9375rem;
 }
 button:disabled {
@@ -143,7 +153,7 @@ small {
   margin: 1rem 0 0.25rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 1.25rem;
+  border-radius: 0.75rem;
   background: var(--card);
   text-align: left;
 }
@@ -152,19 +162,111 @@ small {
   color: var(--muted);
   font-size: 0.9375rem;
 }
-.banner {
+main,
+[data-view="home"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.head {
   display: flex;
   align-items: center;
-  gap: 0.875rem;
-  padding: 0.875rem 1rem;
-  border-radius: 1.25rem;
-  background: var(--soft);
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
-.banner div {
-  display: grid;
+.head > div {
   flex: 1;
   min-width: 0;
+}
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
   overflow-wrap: anywhere;
+}
+.state {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* The one large surface, as in the Windows app: everything about the files happens here. */
+.surface {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 20rem;
+  border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+#choose {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+#choose button {
+  min-width: 13rem;
+}
+/* With files chosen, the ways to add more shrink to a row under the list. */
+#choose.compact {
+  flex: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  margin-top: auto;
+  padding: 0.25rem;
+  border-top: 1px solid var(--border);
+}
+#choose.compact .add-art,
+#choose.compact .title {
+  display: none;
+}
+#choose.compact button {
+  min-width: 0;
+  padding: 0 0.375rem;
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8125rem;
+}
+/* A page with a plus on it. */
+.add-art {
+  position: relative;
+  width: 2.25rem;
+  height: 2.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.375rem;
+}
+.add-art::after {
+  content: "+";
+  position: absolute;
+  bottom: -0.5rem;
+  left: -0.6rem;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
 }
 
 /* Icons are masks, so they take the colour of their tile. */
@@ -193,88 +295,28 @@ small {
 [data-icon="laptop"]::after {
   clip-path: polygon(12% 14%, 88% 14%, 88% 70%, 100% 76%, 100% 86%, 0 86%, 0 76%, 12% 70%, 12% 24%, 22% 24%, 22% 68%, 78% 68%, 78% 24%, 12% 24%);
 }
-[data-icon="photo"] {
-  --tint: #8b5cf6;
+#list:empty {
+  display: none;
 }
-[data-icon="photo"]::after {
-  clip-path: polygon(0 88%, 30% 44%, 48% 68%, 68% 30%, 100% 88%);
-}
-[data-icon="doc"] {
-  --tint: #2f7fd6;
-}
-[data-icon="doc"]::after {
-  clip-path: polygon(14% 0, 62% 0, 86% 24%, 86% 100%, 14% 100%);
-}
-[data-icon="camera"] {
-  --tint: #e0703a;
-}
-[data-icon="camera"]::after {
-  clip-path: polygon(0 24%, 28% 24%, 38% 10%, 62% 10%, 72% 24%, 100% 24%, 100% 88%, 0 88%);
-}
-.choices {
-  display: grid;
-  gap: 0.625rem;
-}
-.choices button {
-  justify-content: flex-start;
-  min-height: 4.25rem;
-  padding: 0 0.875rem;
-}
-.choices button::after {
-  content: "›";
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 1.5rem;
-  font-weight: 400;
-}
-.label {
-  margin-top: 1.25rem;
-  font-weight: 650;
-}
-
-/* Chosen files: a grid of thumbnails. */
 #list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
-  gap: 0.625rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  padding: 0.25rem 0.75rem;
 }
 #list li {
-  position: relative;
-  display: grid;
-  gap: 0.25rem;
-  min-width: 0;
   animation: arrive 0.3s ease-out backwards;
 }
-#list img,
-#list .file-art {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 1rem;
-  object-fit: cover;
-  font-size: 0.875rem;
+#list div span,
+#list small {
+  display: block;
 }
-#list span {
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.75rem;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+#list div span {
+  font-weight: 600;
 }
 #list button {
-  position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
-  width: 2.75rem;
+  min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: rgb(0 0 0 / 55%);
-  color: #fff;
+  background: transparent;
 }
 .rows {
   margin-inline: 0;
@@ -338,10 +380,10 @@ ul.rows:not(.card) {
   position: sticky;
   bottom: max(0.75rem, env(safe-area-inset-bottom));
   display: grid;
-  margin-top: 1rem;
+  padding: 0 0.5rem;
 }
-.dock button {
-  box-shadow: 0 8px 24px rgb(23 119 74 / 28%);
+.dock button:not([hidden]) {
+  margin-bottom: 0.5rem;
 }
 
 .ring {
@@ -466,7 +508,7 @@ dialog {
   margin: auto auto 0;
   padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
   border: 0;
-  border-radius: 1.75rem 1.75rem 0 0;
+  border-radius: 0.75rem 0.75rem 0 0;
   background: var(--card);
   color: var(--text);
 }
@@ -482,13 +524,13 @@ dialog form {
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: 0.625rem;
   background: var(--background);
 }
 .themes button {
   min-height: 2.75rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0.5rem;
   background: transparent;
   font-size: 0.9375rem;
 }
@@ -508,29 +550,6 @@ dialog form {
 #feedback input[type="checkbox"] {
   width: 1.25rem;
   height: 1.25rem;
-}
-#feedback input[type="range"] {
-  flex: 1;
-}
-details {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-summary {
-  min-height: 2.75rem;
-  padding-top: 0.6rem;
-  cursor: pointer;
-}
-dt {
-  font-weight: 600;
-}
-dd {
-  margin: 0 0 0.5rem;
-  overflow-wrap: anywhere;
-}
-#log {
-  padding-left: 1.25rem;
-  overflow-wrap: anywhere;
 }
 @keyframes spin {
   to {
@@ -567,4 +586,71 @@ dd {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
+}
+
+/* Room to breathe: one 4-8-16-24 rhythm. */
+header {
+  padding-bottom: 1.5rem;
+}
+.head {
+  margin-bottom: 1.25rem;
+}
+.state {
+  margin-top: 0.25rem;
+}
+#choose {
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+}
+.add-art {
+  margin-bottom: 0.5rem;
+}
+#list {
+  padding: 0.5rem 1.25rem;
+}
+#list li {
+  gap: 1rem;
+  padding: 1rem 0;
+}
+#choose.compact {
+  gap: 0.25rem;
+  padding: 0.75rem 0.25rem;
+}
+#choose.compact button {
+  padding: 0 0.25rem;
+}
+.dock {
+  padding: 0 1rem;
+}
+.dock button:not([hidden]) {
+  margin-bottom: 1rem;
+}
+#hint:not(:empty) {
+  margin-top: 1rem;
+  text-align: center;
+}
+dialog {
+  padding: 0.5rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+}
+.themes {
+  margin-block: 1.25rem;
+}
+#feedback label {
+  min-height: 3.25rem;
+}
+dialog form {
+  margin-top: 1.5rem;
+}
+#choose.compact {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-evenly;
+}
+#choose.compact button {
+  gap: 0;
+  border: 0;
+  white-space: nowrap;
+}
+#choose.compact button {
+  min-height: 3rem;
 }

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>NearDrop · Send to PC</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Send to PC</h1>
+      <p class="muted">Files go straight to your PC over Wi-Fi. Keep this page open while sending.</p>
+      <input id="picker" type="file" multiple hidden />
+      <button id="choose" type="button">Choose photos or files</button>
+      <ul id="list" aria-label="Chosen files"></ul>
+      <button id="send" type="button" class="primary" disabled>Send</button>
+      <button id="cancel" type="button" hidden>Cancel</button>
+      <progress id="bar" max="1" value="0" aria-label="Saved on your PC" hidden></progress>
+      <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

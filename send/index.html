@@ -9,10 +9,10 @@
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
-    <title>NearDrop · Send to PC</title>
+    <title>NearDrop</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body data-screen="wait">
     <header>
       <svg class="logo" aria-hidden="true" viewBox="236 224 778 800">
         <path d="M273 684C267 659 265 633 265 605C265 411 431 254 636 254C828 254 983 410 983 602C983 819 807 999 602 999C583 999 566 998 548 995" />
@@ -21,49 +21,17 @@
         <path d="M291 766L544 674L493 942Z" />
       </svg>
       <h1>NearDrop</h1>
-      <div class="themes" role="group" aria-label="Appearance">
-        <button type="button" data-theme-choice="light">Light</button>
-        <button type="button" data-theme-choice="dark">Dark</button>
-        <button type="button" data-theme-choice="system">Auto</button>
-      </div>
+      <button id="more" type="button" class="quiet" aria-haspopup="dialog">Options</button>
     </header>
+    <p id="status" class="sr" role="status"></p>
 
     <main>
-      <section id="card" class="state" data-state="waiting">
-        <span class="dot" aria-hidden="true"></span>
-        <div role="status">
-          <h2 id="state">Waiting to connect</h2>
-          <p id="status"></p>
-        </div>
-      </section>
-      <ol id="stages" aria-label="Progress steps" hidden>
-        <li>Connect</li>
-        <li>Accept</li>
-        <li>Send</li>
-        <li>Verify</li>
-        <li>Done</li>
-      </ol>
-      <progress id="bar" max="1" value="0" aria-label="Saved on your PC" hidden></progress>
-
-      <section id="choose" class="pickers" aria-label="Add files">
-        <input id="photos" type="file" accept="image/*,video/*" multiple hidden />
-        <input id="camera" type="file" accept="image/*,video/*" capture="environment" hidden />
-        <input id="picker" type="file" multiple hidden />
-        <button type="button" data-pick="photos">Photos</button>
-        <button type="button" data-pick="camera">Camera</button>
-        <button type="button" data-pick="picker">Files</button>
-      </section>
-      <ul id="list" aria-label="Chosen files"></ul>
-      <p id="total" class="note" hidden></p>
-
-      <div class="actions">
-        <button id="send" type="button" class="primary" disabled>Send</button>
-        <button id="cancel" type="button" hidden>Cancel</button>
-      </div>
-
-      <section id="help" class="help" hidden>
-        <h2>Things to check</h2>
-        <ul>
+      <section data-view="wait" class="center">
+        <span id="wait-mark" class="mark" data-mark="spin" aria-hidden="true"></span>
+        <h2 id="wait-title" tabindex="-1">Connecting</h2>
+        <p id="wait-text"></p>
+        <button id="retry" type="button" class="primary" hidden>Try again</button>
+        <ul id="help" class="card help" hidden>
           <li>Phone and PC are on the same Wi-Fi, with any VPN off.</li>
           <li>The code is still open on your PC. If in doubt, show a new one and scan it.</li>
           <li>Windows Firewall allows NearDrop on private networks.</li>
@@ -72,26 +40,107 @@
         </ul>
       </section>
 
-      <details>
-        <summary>Sound and vibration</summary>
-        <div id="options">
-          <label><input type="checkbox" name="completion" /> Sound when files arrive</label>
-          <label><input type="checkbox" name="connection" /> Sound when connecting and sending</label>
-          <label><input type="checkbox" name="notifications" /> Sound for problems</label>
-          <label><input type="checkbox" name="interaction" /> Click sounds</label>
-          <label id="haptics"><input type="checkbox" name="haptics" /> Vibration</label>
-          <label><input type="checkbox" name="calm" /> Reduce animations</label>
-          <label>Volume <input type="range" name="volume" min="0" max="1" step="0.1" /></label>
+      <section data-view="home" hidden>
+        <div id="pc" class="banner">
+          <span class="tile" data-icon="laptop" aria-hidden="true"></span>
+          <div>
+            <small id="pc-state">Connected to</small>
+            <strong id="pc-name"></strong>
+          </div>
+          <span id="pc-check" class="check" aria-hidden="true"></span>
+          <button id="reconnect" type="button" class="quiet" hidden>Reconnect</button>
         </div>
-      </details>
+        <h2 tabindex="-1">Choose what to send</h2>
+        <input id="photos" type="file" accept="image/*,video/*" multiple hidden />
+        <input id="camera" type="file" accept="image/*,video/*" capture="environment" hidden />
+        <input id="picker" type="file" multiple hidden />
+        <div id="choose" class="choices">
+          <button type="button" data-pick="photos"><span class="tile" data-icon="photo" aria-hidden="true"></span>Photos &amp; videos</button>
+          <button type="button" data-pick="picker"><span class="tile" data-icon="doc" aria-hidden="true"></span>Files &amp; documents</button>
+          <button type="button" data-pick="camera"><span class="tile" data-icon="camera" aria-hidden="true"></span>Take a photo</button>
+        </div>
+        <p id="selected" class="label" hidden></p>
+        <ul id="list" aria-label="Chosen files"></ul>
+        <p id="hint" class="note"></p>
+        <div class="dock"><button id="send" type="button" class="primary" hidden>Send</button></div>
+      </section>
 
+      <section data-view="offer" class="center" hidden>
+        <span class="tile big" data-icon="laptop" aria-hidden="true"></span>
+        <h2 id="offer-title" tabindex="-1"></h2>
+        <p id="offer-from" class="note"></p>
+        <div class="card">
+          <ul id="offer-files" class="rows"></ul>
+          <p id="offer-total" class="note"></p>
+        </div>
+        <button id="accept" type="button" class="primary">Accept</button>
+        <button id="decline" type="button">Decline</button>
+      </section>
+
+      <section data-view="progress" class="center" hidden>
+        <div class="ring">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" />
+            <circle id="arc" cx="18" cy="18" r="16" pathLength="100" />
+          </svg>
+          <strong id="percent" aria-hidden="true"></strong>
+        </div>
+        <h2 id="progress-title" tabindex="-1"></h2>
+        <p id="progress-text" class="note"></p>
+        <progress id="bar" class="sr" max="100" value="0" aria-label="Progress"></progress>
+        <ol id="stages" aria-label="Progress steps">
+          <li>Connect</li>
+          <li>Accept</li>
+          <li>Send</li>
+          <li>Verify</li>
+          <li>Done</li>
+        </ol>
+        <ul id="progress-files" class="card rows" hidden></ul>
+        <p class="tip">Keep this page open until it finishes.</p>
+        <button id="cancel" type="button">Cancel</button>
+      </section>
+
+      <section data-view="done" class="center" hidden>
+        <span class="mark" data-mark="ok" aria-hidden="true"></span>
+        <h2 id="done-title" tabindex="-1"></h2>
+        <p id="done-text" class="note"></p>
+        <button id="again" type="button" class="primary">Done</button>
+      </section>
+
+      <section data-view="save" class="center" hidden>
+        <span class="mark" data-mark="ok" aria-hidden="true"></span>
+        <h2 id="save-title" tabindex="-1"></h2>
+        <p id="save-text" class="note"></p>
+        <ul id="save-files" class="card rows"></ul>
+        <button id="download" type="button" class="primary">Save to Files</button>
+        <button id="share" type="button" class="soft" hidden>Save photos</button>
+        <button id="discard" type="button">Done</button>
+      </section>
+    </main>
+
+    <dialog id="options" aria-labelledby="options-title">
+      <h2 id="options-title">Options</h2>
+      <div class="themes" role="group" aria-label="Appearance">
+        <button type="button" data-theme-choice="light">Light</button>
+        <button type="button" data-theme-choice="dark">Dark</button>
+        <button type="button" data-theme-choice="system">Auto</button>
+      </div>
+      <div id="feedback">
+        <label><input type="checkbox" name="completion" /> Sound when files arrive</label>
+        <label><input type="checkbox" name="connection" /> Sound when connecting and sending</label>
+        <label><input type="checkbox" name="notifications" /> Sound for requests and problems</label>
+        <label><input type="checkbox" name="interaction" /> Click sounds</label>
+        <label id="haptics"><input type="checkbox" name="haptics" /> Vibration</label>
+        <label><input type="checkbox" name="calm" /> Reduce animations</label>
+        <label>Volume <input type="range" name="volume" min="0" max="1" step="0.1" /></label>
+      </div>
       <details>
         <summary>Technical details</summary>
         <dl id="facts"></dl>
         <ol id="log"></ol>
       </details>
-      <p class="note">Files go straight to your PC over Wi-Fi. Keep this page open while sending.</p>
-    </main>
+      <form method="dialog"><button class="primary">Close</button></form>
+    </dialog>
     <script type="module" src="app.js"></script>
   </body>
 </html>

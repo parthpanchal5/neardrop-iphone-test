@@ -1,4 +1,5 @@
-import { PROTOCOL_VERSION, MAX_DATA, Sha256, control, frame, messages, safeNames } from "./protocol.js";
+import { PROTOCOL_VERSION, MAX_DATA, Sha256, control, frame, frames, messages, safeNames } from "./protocol.js";
+import { LIMIT, receive } from "./receive.js";
 import { apply, feedback, loadPreferences, savePreferences, unlock } from "./feedback.js";
 import { fileType } from "./filetype.js";
 
@@ -11,12 +12,10 @@ const token = params.get("t") ?? "";
 // Display only: the PC's name and when its code window closes.
 const pcName = (params.get("n") ?? "").slice(0, 40) || "your PC";
 const closes = Number(params.get("e")) * 1000 || Infinity;
+// Older PC apps take one transfer per connection and cannot send to the phone.
+const twoWay = params.get("v") === "2";
 
 const $ = (id) => document.getElementById(id);
-const [choose, list, send, cancel, bar, status, card, title, help, facts, log] = [
-  "choose", "list", "send", "cancel", "bar", "status", "card", "state", "help", "facts", "log",
-].map($);
-const pickers = ["photos", "camera", "picker"].map($);
 
 // Only private IPv4 addresses: a crafted link must not point this page anywhere else.
 const privateAddress =
@@ -33,37 +32,33 @@ const ERRORS = {
   Integrity: "The files did not arrive intact. Nothing was kept.",
 };
 
-let files = [];
-let abort = null;
+let files = []; // chosen to send
+let received = []; // arrived from the PC and not yet dismissed
+let session = null; // the shared connection, or the attempt at one
+let listening = false; // the PC can send to this phone right now
+let active = null; // the running transfer's AbortController
 
 const size = (n) => {
   const units = ["B", "KB", "MB", "GB"];
   const u = Math.min(units.length - 1, n ? Math.floor(Math.log10(n) / 3) : 0);
   return `${(n / 1000 ** u).toFixed(u ? 1 : 0)} ${units[u]}`;
 };
-const TITLES = {
-  waiting: "Waiting to connect",
-  connecting: "Connecting",
-  verifying: "Verifying connection",
-  connected: "Connected",
-  sent: "Sent",
-  stopped: "Not sent",
-  failed: "Connection failed",
-  expired: "Session expired",
-};
+const sum = (list) => list.reduce((total, f) => total + f.size, 0);
 
-function say(message, state = card.dataset.state) {
-  card.dataset.state = state;
-  if (title.textContent !== TITLES[state]) title.textContent = TITLES[state];
-  status.textContent = message;
-  help.hidden = state !== "failed" && state !== "expired";
+/** "3 photos", "1 video", "2 files". */
+function count(list) {
+  const all = (kind) => list.every((f) => fileType(f.name ?? f.path).kind === kind);
+  const noun = all("img") ? "photo" : all("vid") ? "video" : "file";
+  return `${list.length} ${noun}${list.length === 1 ? "" : "s"}`;
 }
+
+const say = (message) => ($("status").textContent = message);
 
 /** A line in Technical details. The session code is never written there. */
 function note(message) {
   const item = document.createElement("li");
   item.textContent = `${new Date().toLocaleTimeString()} ${message}`;
-  log.append(item);
+  $("log").append(item);
 }
 
 function fact(name, value) {
@@ -71,35 +66,49 @@ function fact(name, value) {
   const data = document.createElement("dd");
   term.textContent = name;
   data.textContent = value;
-  facts.append(term, data);
+  $("facts").append(term, data);
 }
+
+function screen(name) {
+  const changed = document.body.dataset.screen !== name;
+  document.body.dataset.screen = name;
+  for (const view of document.querySelectorAll("[data-view]")) {
+    view.hidden = view.dataset.view !== name;
+  }
+  if (changed) document.querySelector(`[data-view="${name}"] h2`)?.focus({ preventScroll: true });
+}
+
+/** The full-screen states with nothing to choose: connecting and everything that stops it. */
+function wait(mark, title, text, retry = false) {
+  $("wait-mark").dataset.mark = mark;
+  $("wait-title").textContent = title;
+  $("wait-text").textContent = text;
+  $("retry").hidden = !retry;
+  $("help").hidden = !(mark === "bad");
+  say(`${title}. ${text}`);
+  screen("wait");
+}
+
+const expired = () =>
+  wait("bad", "Session expired", "Show a new code on your PC and scan it with this phone.");
 
 /** Marks how far the transfer has really got: 0 Connect, 1 Accept, 2 Send, 3 Verify, 4 Done. */
 function step(current) {
-  const stages = $("stages");
-  stages.hidden = false;
-  stages.dataset.done = String(current === 4);
-  [...stages.children].forEach((item, i) => {
+  [...$("stages").children].forEach((item, i) => {
     item.dataset.past = String(i < current);
     if (i === current) item.setAttribute("aria-current", "step");
     else item.removeAttribute("aria-current");
   });
 }
 
-let previews = [];
-
-/** A thumbnail for pictures, otherwise an illustration of the kind of file. */
-function picture(file) {
-  if (file.type.startsWith("image/")) {
-    const image = document.createElement("img");
-    image.alt = "";
-    image.src = URL.createObjectURL(file);
-    previews.push(image.src);
-    // Some formats cannot be shown by every browser.
-    image.addEventListener("error", () => image.replaceWith(art(file.name)));
-    return image;
-  }
-  return art(file.name);
+/** Shows real progress, or a turning ring while waiting for the other side. */
+function meter(fraction) {
+  const waiting = fraction === null;
+  const percent = waiting ? 0 : Math.floor(fraction * 100);
+  $("arc").parentNode.parentNode.toggleAttribute("data-waiting", waiting);
+  $("arc").setAttribute("stroke-dashoffset", waiting ? 75 : 100 - percent);
+  $("percent").textContent = waiting ? "" : `${percent}%`;
+  $("bar").value = percent;
 }
 
 function art(name) {
@@ -112,97 +121,373 @@ function art(name) {
   return mark;
 }
 
-function show() {
-  previews.forEach((url) => URL.revokeObjectURL(url));
-  previews = [];
-  const total = $("total");
-  total.hidden = !files.length;
-  const count = `${files.length} ${files.length === 1 ? "file" : "files"}`;
-  total.textContent = `${count} · ${size(files.reduce((sum, f) => sum + f.size, 0))}`;
-  if (send.textContent !== "Try again") send.textContent = files.length ? `Send ${count}` : "Send";
-  list.replaceChildren(
+const previews = new Map();
+
+/** A thumbnail for pictures, otherwise an illustration of the kind of file. */
+function picture(file) {
+  if (!file.type?.startsWith("image/")) return art(file.name);
+  if (!previews.has(file)) previews.set(file, URL.createObjectURL(file));
+  const image = document.createElement("img");
+  image.alt = "";
+  image.src = previews.get(file);
+  // Some formats cannot be shown by every browser.
+  image.addEventListener("error", () => image.replaceWith(art(file.name)));
+  return image;
+}
+
+function row(icon, name, detail) {
+  const item = document.createElement("li");
+  const text = document.createElement("div");
+  const title = document.createElement("span");
+  const small = document.createElement("small");
+  title.textContent = name;
+  small.textContent = detail;
+  text.append(title, small);
+  item.append(icon, text);
+  return item;
+}
+
+function home() {
+  if (!linked) return;
+  $("pc-name").textContent = pcName;
+  const lost = twoWay && !listening;
+  $("pc-state").textContent = !twoWay ? "Ready to send to" : lost ? "Not connected to" : "Connected to";
+  $("pc-check").hidden = !listening;
+  $("reconnect").hidden = !lost;
+  $("selected").hidden = !files.length;
+  $("selected").textContent = `Selected (${files.length}) · ${size(sum(files))}`;
+  $("send").hidden = !files.length;
+  $("send").textContent = `Send ${count(files)}`;
+  $("hint").textContent =
+    !files.length && listening ? "Files sent from your PC will appear here." : "";
+  $("list").replaceChildren(
     ...files.map((file) => {
       const item = document.createElement("li");
       const name = document.createElement("span");
-      const length = document.createElement("small");
       name.textContent = file.name;
-      length.textContent = size(file.size);
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "✕";
       remove.setAttribute("aria-label", `Remove ${file.name}`);
-      remove.disabled = choose.inert;
       remove.addEventListener("click", () => {
         feedback("removal");
         files = files.filter((other) => other !== file);
-        show();
+        home();
       });
-      item.append(picture(file), name, length, remove);
+      item.append(picture(file), name, remove);
       return item;
     }),
   );
-  send.disabled = !linked || !files.length;
+  say(
+    files.length
+      ? `${count(files)} ready to send to ${pcName}.`
+      : `${$("pc-state").textContent} ${pcName}.`,
+  );
+  screen("home");
 }
 
-function busy(on) {
-  choose.inert = on;
-  choose.hidden = on;
-  send.hidden = on;
-  cancel.hidden = !on;
+/** The connection is shared: one scan serves every transfer in either direction. */
+function open() {
+  session ??= dial().catch((error) => {
+    session = null;
+    throw error;
+  });
+  return session;
 }
 
-async function transfer(signal) {
+async function dial() {
+  if (!("WebTransport" in window)) {
+    throw new Error("This browser is too old. Update iOS to 26.4 or later.");
+  }
   const fromHex = (h) => Uint8Array.from(h.match(/../g), (pair) => parseInt(pair, 16));
+  note("Opening a connection pinned to the PC's certificate");
   const transport = new WebTransport(`https://${address}/`, {
     serverCertificateHashes: [{ algorithm: "sha-256", value: fromHex(hash) }],
   });
-  transport.closed.catch(() => {});
-  const stopped = () => transport.close();
-  signal.addEventListener("abort", stopped);
+  const gone = () => {
+    session = null;
+    note("The connection closed");
+  };
+  transport.closed.then(gone, gone);
   let timer;
   try {
-    say("Connecting to your PC…", "connecting");
-    step(0);
-    note("Opening a connection pinned to the PC's certificate");
     await Promise.race([
       transport.ready,
       new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("Could not reach your PC.")), 10000);
       }),
     ]);
-    // Reaching this line means the certificate matched the fingerprint in the scanned code.
-    note("Certificate fingerprint matched");
-    step(1);
-    feedback("connectionSuccess");
-    say(`Secure connection to ${pcName}. Waiting for you to accept there…`, "verifying");
-    const stream = await transport.createBidirectionalStream();
-    const writer = stream.writable.getWriter();
-    const next = messages(stream.readable.getReader());
+  } catch (error) {
+    transport.close();
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+  // Reaching this line means the certificate matched the fingerprint in the scanned code.
+  note("Certificate fingerprint matched");
+  return transport;
+}
 
-    const names = safeNames(files.map((f) => f.name));
-    const total = files.reduce((sum, f) => sum + f.size, 0);
-    await writer.write(new TextEncoder().encode(token));
-    await writer.write(
-      control({
-        Hello: {
-          version: PROTOCOL_VERSION,
-          purpose: "Transfer",
-          name: /iPhone/.test(navigator.userAgent)
-            ? "iPhone"
-            : /iPad/.test(navigator.userAgent)
-              ? "iPad"
-              : "Phone browser",
-          platform: "browser",
-          listen_port: 0,
-        },
-      }),
+const hello = (purpose) =>
+  control({
+    Hello: {
+      version: PROTOCOL_VERSION,
+      purpose,
+      name: /iPhone/.test(navigator.userAgent)
+        ? "iPhone"
+        : /iPad/.test(navigator.userAgent)
+          ? "iPad"
+          : "Phone browser",
+      platform: "browser",
+      listen_port: 0,
+    },
+  });
+
+/** Opens a stream the PC can offer files on. Resolves once it has made its one offer. */
+async function listen(onReady) {
+  const transport = await open();
+  const stream = await transport.createBidirectionalStream();
+  const writer = stream.writable.getWriter();
+  const reader = stream.readable.getReader();
+  const next = frames(reader, 1024 * 1024);
+  await writer.write(new TextEncoder().encode(token));
+  await writer.write(hello("Listen"));
+  if (!(await next()).message?.HelloAck) throw new Error("The PC refused.");
+  onReady();
+  const { message } = await next();
+  if (message?.Offer) await incoming(message.Offer, next, writer);
+  writer.close().catch(() => {});
+  // Whatever is still arriving on an abandoned stream must not hold back the next one. The pause
+  // lets the PC read why before it is told to stop.
+  setTimeout(() => reader.cancel().catch(() => {}), 2000);
+}
+
+/** Keeps the phone reachable until the PC closes the code. */
+async function connect() {
+  if (!twoWay) return home();
+  wait("spin", "Connecting", `Checking the connection to ${pcName}…`);
+  let ready = false;
+  const onReady = () => {
+    listening = true;
+    if (!ready) {
+      ready = true;
+      feedback("connectionSuccess");
+    }
+    // A message about what just happened stays until the person moves on.
+    const { screen: shown } = document.body.dataset;
+    if (shown === "home" || (shown === "wait" && $("wait-mark").dataset.mark === "spin")) home();
+  };
+  try {
+    for (;;) await listen(onReady);
+  } catch (error) {
+    note([error.name, error.message].filter(Boolean).join(" · "));
+  }
+  listening = false;
+  // A transfer, or files waiting to be saved, stay on screen.
+  if (active || ["offer", "done", "save"].includes(document.body.dataset.screen)) return;
+  if (Date.now() > closes) expired();
+  else if (ready) {
+    if (document.body.dataset.screen === "home") home();
+  } else {
+    wait(
+      "bad",
+      "Connection failed",
+      "Could not reach your PC. Check that the code is still open there.",
+      true,
     );
+    feedback("error");
+  }
+}
+
+/** A promise that fails when the transfer is cancelled here. */
+const cancelled = (signal) => {
+  const promise = new Promise((_, reject) =>
+    signal.addEventListener("abort", () => reject(new Error("Cancelled.")), { once: true }),
+  );
+  promise.catch(() => {});
+  return promise;
+};
+
+// Keeps the screen on; a transfer stops if the phone locks.
+const stayAwake = () => navigator.wakeLock?.request("screen").catch(() => null);
+
+function failed(error) {
+  // The raw error is what tells apart a lost network from a refused or broken stream.
+  note(
+    [error.name, error.message, error.source, error.streamErrorCode]
+      .filter((part) => part !== undefined && part !== null && part !== "")
+      .join(" · "),
+  );
+  const stopped = /^(Cancelled|Declined|Stopped)/.test(error.message);
+  if (!stopped && Date.now() > closes) expired();
+  else {
+    wait(
+      stopped ? "scan" : "bad",
+      stopped ? error.message.replace(/\.$/, "") : "Not sent",
+      stopped
+        ? "Nothing was saved."
+        : error.name === "WebTransportError"
+          ? "Lost the connection to your PC."
+          : error.message,
+      true,
+    );
+  }
+  feedback(stopped ? "cancelled" : "error");
+}
+
+async function incoming({ manifest }, next, writer) {
+  const offered = manifest.files;
+  const total = sum(offered);
+  const reply = (message) => writer.write(control(message));
+  if (total > LIMIT) return reply("Decline");
+  // Finish what this phone is sending before asking.
+  while (active) await new Promise((resolve) => setTimeout(resolve, 300));
+
+  $("offer-title").textContent = `Your computer wants to send ${count(offered)}`;
+  $("offer-from").textContent = `From ${pcName}`;
+  $("offer-total").textContent = `Total size: ${size(total)}`;
+  $("offer-files").replaceChildren(
+    ...offered.slice(0, 50).map((f) => row(art(f.path), f.path.split("/").pop(), size(f.size))),
+  );
+  say(`${pcName} wants to send ${count(offered)}, ${size(total)}.`);
+  screen("offer");
+  feedback("incomingTransfer");
+
+  // The PC may withdraw the offer while it is on screen.
+  let pending = next();
+  const answer = await Promise.race([
+    new Promise((resolve) => {
+      $("accept").onclick = () => resolve("accept");
+      $("decline").onclick = () => resolve("decline");
+    }),
+    pending.then(
+      () => "withdrawn",
+      () => "withdrawn",
+    ),
+  ]);
+  if (answer === "decline") {
+    await reply("Decline");
+    return home();
+  }
+  if (answer === "withdrawn") return failed(new Error("Stopped on your PC."));
+
+  active = new AbortController();
+  const stop = cancelled(active.signal);
+  const awake = await stayAwake();
+  const rows = offered.map((f) => row(art(f.path), f.path.split("/").pop(), size(f.size)));
+  $("progress-files").replaceChildren(...rows);
+  $("progress-files").hidden = false;
+  $("progress-title").textContent = `Receiving ${count(offered)}…`;
+  $("progress-text").textContent = `0 B of ${size(total)}`;
+  step(2);
+  meter(0);
+  screen("progress");
+  say(`Receiving from ${pcName}.`);
+  try {
+    await reply({ Accept: { resume: [] } });
+    const arrived = await receive({
+      files: offered,
+      next: () => {
+        const frameRead = pending ?? next();
+        pending = null;
+        return Promise.race([frameRead, stop]);
+      },
+      reply,
+      progress: (got) => {
+        const done = got.reduce((a, b) => a + b, 0);
+        meter(total ? done / total : 1);
+        $("progress-text").textContent = `${size(done)} of ${size(total)}`;
+        rows.forEach((item, i) => (item.dataset.done = String(got[i] === offered[i].size)));
+        if (done === total) step(3);
+      },
+    });
+    received = received.concat(arrived);
+    feedback("transferCompleted");
+    saveScreen();
+  } catch (error) {
+    if (active.signal.aborted) await reply("Cancel").catch(() => {});
+    failed(error);
+  } finally {
+    awake?.release().catch(() => {});
+    active = null;
+  }
+}
+
+const isMedia = (f) => /^(image|video)\//.test(f.type);
+
+function saveScreen() {
+  $("save-title").textContent = `${count(received)} ready to save`;
+  $("save-text").textContent = `Received from ${pcName} and checked.`;
+  $("save-files").replaceChildren(
+    ...received.map((f) => row(picture(f), f.name, size(f.size))),
+  );
+  const media = received.filter(isMedia);
+  $("share").hidden = !(media.length && navigator.canShare?.({ files: media }));
+  $("share").textContent = media.length === 1 ? "Save photo" : "Save photos";
+  $("discard").textContent = "Done";
+  delete $("discard").dataset.saved;
+  say(`${count(received)} ready to save.`);
+  screen("save");
+}
+
+$("download").addEventListener("click", () => {
+  for (const file of received) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+  }
+  $("discard").dataset.saved = "true";
+});
+$("share").addEventListener("click", async () => {
+  try {
+    await navigator.share({ files: received.filter(isMedia) });
+    $("discard").dataset.saved = "true";
+  } catch (error) {
+    note(`Sharing: ${error.name}`);
+  }
+});
+$("discard").addEventListener("click", () => {
+  const button = $("discard");
+  // Once gone, the files would have to be sent again.
+  if (!button.dataset.saved) {
+    button.dataset.saved = "asked";
+    button.textContent = "Discard without saving?";
+    return;
+  }
+  received = [];
+  home();
+});
+
+async function transfer(signal) {
+  const stop = cancelled(signal);
+  const until = (promise) => Promise.race([promise, stop]);
+  const chosen = files;
+  const names = safeNames(chosen.map((f) => f.name));
+  const total = sum(chosen);
+
+  $("progress-files").hidden = true;
+  $("progress-title").textContent = `Sending to ${pcName}`;
+  $("progress-text").textContent = "Connecting…";
+  step(0);
+  meter(null);
+  screen("progress");
+  say(`Connecting to ${pcName}.`);
+  const transport = await until(open());
+  let writer;
+  try {
+    const stream = await until(transport.createBidirectionalStream());
+    writer = stream.writable.getWriter();
+    const next = messages(stream.readable.getReader());
+    await writer.write(new TextEncoder().encode(token));
+    await writer.write(hello("Transfer"));
     await writer.write(
       control({
         Offer: {
           transfer_id: Array.from(crypto.getRandomValues(new Uint8Array(16))),
           manifest: {
-            files: files.map((f, i) => ({
+            files: chosen.map((f, i) => ({
               path: names[i],
               size: f.size,
               modified_ms: Math.max(0, f.lastModified),
@@ -212,24 +497,29 @@ async function transfer(signal) {
         },
       }),
     );
-
-    say(`Waiting for you to accept on ${pcName}…`);
-    const answer = await next();
+    step(1);
+    $("progress-text").textContent = `Waiting for you to accept on ${pcName}…`;
+    say(`Waiting for you to accept on ${pcName}.`);
+    const answer = await until(next());
     if (answer === "Decline") throw new Error("Declined on your PC.");
     if (!answer.Accept) throw new Error(ERRORS[answer.Error?.code] ?? "The PC refused.");
 
     // Replies are read while sending. Progress is only what the PC has saved to disk.
     let failure = null;
-    const saved = new Array(files.length).fill(0);
+    const saved = new Array(chosen.length).fill(0);
+    const showProgress = () => {
+      const done = saved.reduce((a, b) => a + b, 0);
+      const whole = chosen.filter((f, i) => saved[i] === f.size && f.size).length;
+      meter(total ? done / total : 1);
+      $("progress-text").textContent = `${whole} of ${count(chosen)} sent · ${size(done)} of ${size(total)}`;
+    };
     const finished = (async () => {
       for (;;) {
         const message = await next();
         if (message === "Complete") return;
         if (message.DurableAck) {
           saved[message.DurableAck.file] = message.DurableAck.offset;
-          const done = saved.reduce((a, b) => a + b, 0);
-          bar.value = total ? done / total : 1;
-          say(`Sending to ${pcName}… ${size(done)} of ${size(total)}`);
+          showProgress();
         } else if (message === "Cancel" || message === "Pause") {
           throw new Error("Stopped on your PC.");
         } else {
@@ -239,18 +529,17 @@ async function transfer(signal) {
     })();
     finished.catch((error) => (failure = error));
 
-    bar.hidden = false;
-    bar.value = 0;
     note("Accepted on the PC");
     step(2);
+    showProgress();
+    say(`Sending to ${pcName}.`);
     feedback("transferStarted");
-    say("Sending…", "connected");
     const write = async (bytes) => {
       if (failure) throw failure;
-      await writer.write(bytes);
+      await until(writer.write(bytes));
     };
     try {
-      for (const [index, file] of files.entries()) {
+      for (const [index, file] of chosen.entries()) {
         await write(control({ FileStart: { file: index, offset: 0 } }));
         const sha = new Sha256();
         for (let at = 0; at < file.size; at += MAX_DATA) {
@@ -264,83 +553,74 @@ async function transfer(signal) {
         await write(control({ FileEnd: { file: index, sha256: sha.digest() } }));
       }
       await write(control("Done"));
-      say("Checking on your PC…");
-      note("All data handed to the connection");
       step(3);
+      $("progress-text").textContent = "Checking on your PC…";
+      say("Checking on your PC.");
+      note("All data handed to the connection");
     } catch (error) {
       // The PC's own explanation, if it sent one, is more useful than a failed write.
-      await new Promise((resolve) => setTimeout(resolve, 200));
+      if (!signal.aborted) await new Promise((resolve) => setTimeout(resolve, 200));
       throw failure ?? error;
     }
-    await finished;
-    bar.value = 1;
-    say(`Sent. ${files.length === 1 ? "The file is" : "The files are"} on ${pcName}.`, "sent");
+    await until(finished);
     note("The PC saved and verified everything");
-    step(4);
-    feedback("transferCompleted");
-    files = [];
-    send.textContent = "Send";
+  } catch (error) {
+    if (signal.aborted && writer) {
+      // Tell the PC, so it records a cancellation rather than a lost connection.
+      await Promise.race([
+        writer.write(control("Cancel")).then(() => writer.close()),
+        new Promise((resolve) => setTimeout(resolve, 1000)),
+      ]).catch(() => {});
+    }
+    throw error;
   } finally {
-    clearTimeout(timer);
-    signal.removeEventListener("abort", stopped);
-    transport.close();
+    if (!twoWay) transport.close();
   }
 }
 
-for (const input of pickers) {
+async function send() {
+  active = new AbortController();
+  const awake = await stayAwake();
+  try {
+    const chosen = files;
+    await transfer(active.signal);
+    step(4);
+    files = [];
+    $("done-title").textContent = `Sent ${count(chosen)}`;
+    $("done-text").textContent = `Transfer complete. Checked on ${pcName}.`;
+    say(`Sent. ${$("done-text").textContent}`);
+    screen("done");
+    feedback("transferCompleted");
+  } catch (error) {
+    // The chosen files are kept, so trying again does not mean choosing again.
+    failed(error);
+  } finally {
+    awake?.release().catch(() => {});
+    active = null;
+  }
+}
+
+for (const input of ["photos", "camera", "picker"].map($)) {
   input.addEventListener("change", () => {
     files = files.concat(Array.from(input.files));
     input.value = "";
-    bar.hidden = true;
-    $("stages").hidden = true;
-    send.textContent = "Send";
     feedback("selection");
-    if (linked) say(`${files.length} ready to send to ${pcName}.`, "waiting");
-    show();
+    home();
   });
 }
-choose.addEventListener("click", (event) => {
+$("choose").addEventListener("click", (event) => {
   const which = event.target.closest("[data-pick]")?.dataset.pick;
   if (which) $(which).click();
 });
-cancel.addEventListener("click", () => abort?.abort());
-send.addEventListener("click", async () => {
-  abort = new AbortController();
-  say("Connecting to your PC…", "connecting");
-  busy(true);
-  show();
-  // Keeps the screen on; the transfer stops if the phone locks.
-  const awake = await navigator.wakeLock?.request("screen").catch(() => null);
-  try {
-    if (!("WebTransport" in window)) {
-      throw new Error("This browser is too old. Update iOS to 26.4 or later.");
-    }
-    await transfer(abort.signal);
-  } catch (error) {
-    bar.hidden = true;
-    // The raw error is what tells apart a lost network from a refused or broken stream.
-    note(
-      [error.name, error.message, error.source, error.streamErrorCode]
-        .filter((part) => part !== undefined && part !== null && part !== "")
-        .join(" · "),
-    );
-    if (abort.signal.aborted) say("Cancelled.", "stopped");
-    else if (/^(Declined|Stopped)/.test(error.message)) say(error.message, "stopped");
-    else if (Date.now() > closes) say("Show a new code on your PC and scan it.", "expired");
-    else {
-      say(
-        error.name === "WebTransportError"
-          ? "Lost the connection to your PC. Show a new code there and scan it."
-          : error.message,
-        "failed",
-      );
-    }
-    send.textContent = "Try again";
-    feedback(card.dataset.state === "stopped" ? "cancelled" : "error");
-  } finally {
-    awake?.release().catch(() => {});
-    busy(false);
-    show();
+$("send").addEventListener("click", send);
+$("cancel").addEventListener("click", () => active?.abort());
+$("again").addEventListener("click", () => (received.length ? saveScreen() : home()));
+$("reconnect").addEventListener("click", connect);
+$("retry").addEventListener("click", () => (twoWay && !listening ? connect() : home()));
+// Phones drop connections of pages in the background; come back without a new scan.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && linked && twoWay && !listening && !active && Date.now() < closes) {
+    if (document.body.dataset.screen === "home") connect();
   }
 });
 
@@ -351,7 +631,7 @@ apply();
 const preferences = loadPreferences();
 // iPhone browsers have no vibration; do not offer a switch that does nothing.
 $("haptics").hidden = !("vibrate" in navigator);
-for (const input of $("options").querySelectorAll("input")) {
+for (const input of $("feedback").querySelectorAll("input")) {
   if (input.type === "range") input.value = preferences[input.name];
   else input.checked = preferences[input.name];
   input.addEventListener("change", () => {
@@ -360,6 +640,7 @@ for (const input of $("options").querySelectorAll("input")) {
     if (input.type === "range") feedback("transferCompleted");
   });
 }
+$("more").addEventListener("click", () => $("options").showModal());
 
 // Appearance: follow the system unless the user picks one.
 const THEME = "neardrop.theme";
@@ -370,13 +651,13 @@ function theme(choice) {
     button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice));
   }
 }
-let saved = "system";
+let chosenTheme = "system";
 try {
-  saved = localStorage.getItem(THEME) ?? saved;
+  chosenTheme = localStorage.getItem(THEME) ?? chosenTheme;
 } catch {
   // Storage can be blocked; the system appearance still works.
 }
-theme(["light", "dark"].includes(saved) ? saved : "system");
+theme(["light", "dark"].includes(chosenTheme) ? chosenTheme : "system");
 for (const button of document.querySelectorAll("[data-theme-choice]")) {
   button.addEventListener("click", () => {
     theme(button.dataset.themeChoice);
@@ -396,20 +677,16 @@ if (linked) {
   fact("Session code", "Hidden");
 }
 
-function expire() {
-  if (card.dataset.state !== "waiting") return;
-  say("This code has probably closed. Show a new one on your PC and scan it.", "expired");
-}
-
 if (!linked) {
-  choose.inert = true;
-  for (const button of choose.querySelectorAll("button")) button.disabled = true;
-  say("On your PC, open NearDrop, choose “Receive from phone” and scan the code.", "waiting");
+  wait("scan", "Scan the code on your PC", "Open NearDrop on your computer, choose “Receive from phone” and scan the code.");
 } else if (Date.now() > closes) {
-  expire();
+  expired();
 } else {
-  say(`Choose what to send to ${pcName}.`, "waiting");
-  // Send stays usable: a phone clock that runs fast must not lock anyone out.
-  if (closes !== Infinity) setTimeout(expire, closes - Date.now());
+  // An idle page notices the code closing even if the connection does not say so.
+  if (closes !== Infinity) {
+    setTimeout(() => {
+      if (!active && !listening && document.body.dataset.screen === "home" && !files.length) expired();
+    }, closes - Date.now());
+  }
+  connect();
 }
-show();

@@ -1,6 +1,8 @@
 // The NearDrop wire format (docs/PROTOCOL.md), as much of it as a browser sender needs.
 export const PROTOCOL_VERSION = 1;
 export const MAX_DATA = 128 * 1024;
+// The PC sends larger chunks than this page does.
+const MAX_FRAME_DATA = 256 * 1024;
 
 const text = new TextEncoder();
 const utf8 = new TextDecoder("utf-8", { fatal: true });
@@ -73,8 +75,8 @@ export function control(message) {
   return frame(0, Uint8Array.from(out));
 }
 
-/** Returns a function that yields the next control message from a byte stream reader. */
-export function messages(reader, limit = 64 * 1024) {
+/** Returns a function that yields the next frame: `{ message }`, or `{ data }` for file bytes. */
+export function frames(reader, limit = 64 * 1024) {
   let held = new Uint8Array(0);
   async function need(n) {
     while (held.length < n) {
@@ -91,9 +93,22 @@ export function messages(reader, limit = 64 * 1024) {
   }
   return async function next() {
     const header = await need(5);
+    const kind = header[0];
     const length = new DataView(header.buffer, header.byteOffset).getUint32(1);
-    if (header[0] !== 0 || length > limit) throw new Error("malformed message");
-    return decode(await need(length), { i: 0 });
+    // The length is checked before anything is collected.
+    if (kind > 1 || length > (kind ? MAX_FRAME_DATA : limit)) throw new Error("malformed message");
+    const body = await need(length);
+    return kind ? { data: body } : { message: decode(body, { i: 0 }) };
+  };
+}
+
+/** The next control message, where file bytes are not expected. */
+export function messages(reader, limit) {
+  const next = frames(reader, limit);
+  return async () => {
+    const frame = await next();
+    if (frame.data) throw new Error("malformed message");
+    return frame.message;
   };
 }
 

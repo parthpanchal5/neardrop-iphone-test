@@ -1,11 +1,11 @@
 /* Same green as the Windows app. */
 :root {
   color-scheme: light dark;
-  --background: light-dark(#f6faf8, #0f1211);
+  --background: light-dark(#f8faf9, #111413);
   --card: light-dark(#ffffff, #1a1f1d);
-  --soft: light-dark(#e6f4ec, #16291f);
-  --text: light-dark(#10231a, #f1f5f3);
-  --muted: light-dark(#56655e, #a9b6af);
+  --soft: light-dark(#e8f5ed, #1b2e23);
+  --text: light-dark(#161d19, #f1f5f3);
+  --muted: light-dark(#68736c, #a9b6af);
   --border: light-dark(#e2eae6, #2b332f);
   --error: light-dark(#b3261e, #ff99a4);
   --accent: #219c58;
@@ -556,4 +556,15 @@ dd {
 :root[data-calm] * {
   animation: none !important;
   transition: none !important;
+}
+
+/* High contrast: keep the progress ring and the chosen theme visible. */
+@media (forced-colors: active) {
+  #arc {
+    stroke: Highlight;
+  }
+  [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }

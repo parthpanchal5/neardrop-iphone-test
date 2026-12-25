@@ -1,15 +1,99 @@
-/* Same green as the Windows app. */
+/* Colour palettes, chosen in Settings. Each has a light and a dark side. */
 :root {
   color-scheme: light dark;
-  --background: light-dark(#f8faf9, #111413);
-  --card: light-dark(#ffffff, #1a1f1d);
-  --soft: light-dark(#e8f5ed, #1b2e23);
-  --text: light-dark(#161d19, #f1f5f3);
-  --muted: light-dark(#68736c, #a9b6af);
-  --border: light-dark(#e2eae6, #2b332f);
   --error: light-dark(#b3261e, #ff99a4);
-  --accent: #219c58;
-  --accent-fill: #17774a;
+}
+:root,
+[data-palette="green"] {
+  --background: light-dark(#f2f2f4, #101412);
+  --card: light-dark(#ffffff, #1b211e);
+  --text: light-dark(#111113, #f1f5f3);
+  --muted: light-dark(#5b5b63, #a9b6af);
+  --border: light-dark(#ececef, #2b332f);
+  --hero: light-dark(#111113, #24302a);
+  --accent-fill: light-dark(#1d7a4c, #7ee2a8);
+  --on-accent: light-dark(#ffffff, #062b18);
+  --accent: light-dark(#1d7a4c, #7ee2a8);
+}
+[data-palette="indigo"] {
+  --background: light-dark(#f2f2fa, #0f0f1a);
+  --card: light-dark(#ffffff, #1b1b2b);
+  --text: light-dark(#14142b, #eeeefc);
+  --muted: light-dark(#5c5c74, #adadc8);
+  --border: light-dark(#ececf4, #2c2c42);
+  --hero: light-dark(#1e1b4b, #2a2763);
+  --accent-fill: light-dark(#4f46e5, #a5b4fc);
+  --on-accent: light-dark(#ffffff, #17143f);
+  --accent: light-dark(#4f46e5, #a5b4fc);
+}
+[data-palette="coral"] {
+  --background: light-dark(#fbf3f0, #160f0d);
+  --card: light-dark(#ffffff, #241a17);
+  --text: light-dark(#27140f, #faefeb);
+  --muted: light-dark(#73605a, #c2ada6);
+  --border: light-dark(#f1e7e3, #3a2b26);
+  --hero: light-dark(#3b1a12, #4a2317);
+  --accent-fill: light-dark(#c2410c, #fdba8c);
+  --on-accent: light-dark(#ffffff, #3d1404);
+  --accent: light-dark(#c2410c, #fdba8c);
+}
+[data-palette="blue"] {
+  --background: light-dark(#f0f5fc, #0c111a);
+  --card: light-dark(#ffffff, #171f2e);
+  --text: light-dark(#0b1a30, #eaf1fb);
+  --muted: light-dark(#53627a, #a5b4cb);
+  --border: light-dark(#e6edf7, #263246);
+  --hero: light-dark(#1d4ed8, #1e3a8a);
+  --accent-fill: light-dark(#1d4ed8, #93b4ff);
+  --on-accent: light-dark(#ffffff, #0a1f52);
+  --accent: light-dark(#1d4ed8, #93b4ff);
+}
+[data-palette="plum"] {
+  --background: light-dark(#f8f1fa, #140f17);
+  --card: light-dark(#ffffff, #221a27);
+  --text: light-dark(#24122b, #f8f2fa);
+  --muted: light-dark(#6c5a73, #b7a9bd);
+  --border: light-dark(#efe5f2, #342a3a);
+  --hero: light-dark(#4a1d5c, #4a1d5c);
+  --accent-fill: light-dark(#86269e, #e9a8f5);
+  --on-accent: light-dark(#ffffff, #2a0c33);
+  --accent: light-dark(#86269e, #e9a8f5);
+}
+[data-palette="sky"] {
+  --background: light-dark(#eef7fc, #0a1120);
+  --card: light-dark(#ffffff, #152036);
+  --text: light-dark(#08212f, #eff6ff);
+  --muted: light-dark(#4a6577, #9fb0cc);
+  --border: light-dark(#e2eff7, #263450);
+  --hero: light-dark(#0c3b57, #1b3358);
+  --accent-fill: light-dark(#0369a1, #7dd3fc);
+  --on-accent: light-dark(#ffffff, #06283d);
+  --accent: light-dark(#0369a1, #7dd3fc);
+}
+[data-palette="ink"] {
+  --background: light-dark(#ffffff, #0a0a0a);
+  --card: light-dark(#f4f4f5, #1a1a1c);
+  --text: light-dark(#0a0a0a, #fafafa);
+  --muted: light-dark(#5f5f66, #a1a1aa);
+  --border: light-dark(#e4e4e7, #2c2c30);
+  --hero: light-dark(#0a0a0a, #26262a);
+  --accent-fill: light-dark(#0a0a0a, #fafafa);
+  --on-accent: light-dark(#ffffff, #0a0a0a);
+  --accent: light-dark(#0a0a0a, #fafafa);
+}
+[data-palette="lime"] {
+  --background: light-dark(#f5f7ee, #0c0c0e);
+  --card: light-dark(#ffffff, #1c1c20);
+  --text: light-dark(#161a0c, #fafafa);
+  --muted: light-dark(#5d634c, #a1a1aa);
+  --border: light-dark(#e8ecdc, #2a2a31);
+  --hero: light-dark(#1f260d, #26262c);
+  --accent-fill: light-dark(#4d7c0f, #c8f560);
+  --on-accent: light-dark(#ffffff, #1a2404);
+  --accent: light-dark(#4d7c0f, #c8f560);
+}
+:root {
+  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -99,12 +183,12 @@ button:active {
 button.primary {
   border-color: transparent;
   background: var(--accent-fill);
-  color: #fff;
+  color: var(--on-accent);
 }
 button.soft {
   border-color: transparent;
   background: var(--soft);
-  color: light-dark(var(--accent-fill), #8ce0b4);
+  color: var(--accent);
 }
 button.quiet {
   min-height: 2.75rem;
@@ -198,57 +282,6 @@ main,
   height: 0.4rem;
   border-radius: 50%;
   background: var(--accent);
-}
-
-/* The one large surface, as in the Windows app: everything about the files happens here. */
-.surface {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 20rem;
-  border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 0.75rem;
-  background: var(--card);
-}
-#choose {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 1rem;
-}
-#choose button {
-  min-width: 13rem;
-}
-/* With files chosen, the ways to add more shrink to a row under the list. */
-#choose.compact {
-  flex: none;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0;
-  margin-top: auto;
-  padding: 0.25rem;
-  border-top: 1px solid var(--border);
-}
-#choose.compact .add-art,
-#choose.compact .title {
-  display: none;
-}
-#choose.compact button {
-  min-width: 0;
-  padding: 0 0.375rem;
-  border-color: transparent;
-  background: transparent;
-  color: inherit;
-  font-size: 0.8125rem;
-}
-.add-art {
-  width: 3rem;
-  height: 3rem;
-  color: var(--accent);
 }
 
 /* Icons take the colour of the text around them. */
@@ -360,17 +393,6 @@ ul.rows:not(.card) {
 .file-art[data-kind="vid"] { --tint: #8b5cf6; }
 .file-art[data-kind="aud"] { --tint: #db2777; }
 
-/* The one main action stays within reach. */
-.dock {
-  position: sticky;
-  bottom: max(0.75rem, env(safe-area-inset-bottom));
-  display: grid;
-  padding: 0 0.5rem;
-}
-.dock button:not([hidden]) {
-  margin-bottom: 0.5rem;
-}
-
 .ring {
   position: relative;
   width: 10rem;
@@ -444,7 +466,7 @@ ul.rows:not(.card) {
   place-items: center;
   border-radius: 50%;
   background: var(--accent-fill);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 700;
 }
 .check {
@@ -583,32 +605,12 @@ header {
 .state {
   margin-top: 0.25rem;
 }
-#choose {
-  gap: 1rem;
-  padding: 2rem 1.5rem;
-}
-.add-art {
-  margin-bottom: 0.5rem;
-}
 #list {
   padding: 0.5rem 1.25rem;
 }
 #list li {
   gap: 1rem;
   padding: 1rem 0;
-}
-#choose.compact {
-  gap: 0.25rem;
-  padding: 0.75rem 0.25rem;
-}
-#choose.compact button {
-  padding: 0 0.25rem;
-}
-.dock {
-  padding: 0 1rem;
-}
-.dock button:not([hidden]) {
-  margin-bottom: 1rem;
 }
 #hint:not(:empty) {
   margin-top: 1rem;
@@ -625,40 +627,6 @@ dialog {
 }
 dialog form {
   margin-top: 1.5rem;
-}
-#choose.compact {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-evenly;
-}
-#choose.compact button {
-  gap: 0;
-  border: 0;
-  white-space: nowrap;
-}
-#choose.compact button {
-  min-height: 3rem;
-}
-/* The pickers are words while the box is empty, and icons once it holds files. */
-.pick-icon {
-  display: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  fill: currentColor;
-}
-#choose.compact .pick-icon {
-  display: block;
-}
-#choose.compact button span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-#choose.compact button {
-  position: relative;
-  width: 3.5rem;
 }
 /* A long name stays on one line and ends in an ellipsis. */
 .rows div {
@@ -682,7 +650,7 @@ dialog form {
   margin-bottom: 1rem;
   border-radius: 999px;
   background: var(--soft);
-  color: light-dark(var(--accent-fill), #8ce0b4);
+  color: var(--accent);
   font-weight: 600;
   user-select: none;
   -webkit-user-select: none;
@@ -700,7 +668,7 @@ dialog form {
   height: 3.25rem;
   border-radius: 50%;
   background: var(--accent-fill);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 1.5rem;
   cursor: grab;
   touch-action: none;
@@ -723,7 +691,264 @@ dialog form {
     border: 2px solid CanvasText;
   }
 }
-.icon.add-art {
+
+/* Home: the PC, three ways to add, the list, then Send with a plus beside it. */
+.head {
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 1.5rem;
+  background: var(--hero);
+  color: #fff;
+}
+.device {
+  display: grid;
+  flex: none;
+  place-items: center;
   width: 3rem;
   height: 3rem;
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 14%);
+}
+.device .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.head .state {
+  color: rgb(255 255 255 / 85%);
+}
+.head .dot {
+  background: #7ee2a8;
+}
+.head button.quiet {
+  color: #fff;
+}
+.surface {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+#choose {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+#choose button {
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 6rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.pick-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+}
+h3 {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+#list {
+  margin: 0;
+  padding: 0 1rem;
+  border-radius: 1.5rem;
+  background: var(--card);
+}
+#list .file-art {
+  background: var(--background);
+}
+.card {
+  border: 0;
+  border-radius: 1.25rem;
+}
+.dock {
+  position: sticky;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+#slide-count {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+}
+#add {
+  grid-column: 1;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+}
+#slide,
+#send {
+  grid-column: 2;
+}
+#send {
+  height: 3.75rem;
+  border-radius: 1.25rem;
+}
+#track {
+  margin: 0;
+  background: var(--card);
+}
+#send.sr:focus-visible {
+  grid-column: 1 / -1;
+}
+button.primary {
+  border-radius: 1rem;
+}
+
+/* Colour swatches in Settings. */
+.palettes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.palettes button {
+  flex-direction: column;
+  gap: 0.375rem;
+  min-height: 4rem;
+  padding: 0.5rem 0;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  background: transparent;
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.palettes i {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--accent-fill);
+}
+.palettes button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+@media (forced-colors: active) {
+  .palettes button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+}
+#more {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+}
+.head .state {
+  color: #7ee2a8;
+}
+
+/* Type and spacing as in the approved mockup: 17 name, 18 device, 15 body, 13 captions, 16 action. */
+body {
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+  font-family: Geist, -apple-system, "Segoe UI Variable Text", system-ui, sans-serif;
+  font-size: 0.9375rem;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  padding-bottom: 1.5rem;
+}
+h1 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.gear {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.head {
+  margin-bottom: 1.5rem;
+}
+.head .title {
+  font-size: 1.125rem;
+}
+.state,
+.head .state {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+}
+.head .dot {
+  display: none;
+}
+#choose button {
+  font-size: 0.8125rem;
+}
+h3 {
+  margin-bottom: 0.375rem;
+  font-size: 0.8125rem;
+}
+#list li {
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+.rows div span,
+#list div span {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+small,
+.note {
+  font-size: 0.8125rem;
+}
+#list button {
+  color: var(--muted);
+}
+#list button .icon {
+  width: 1rem;
+  height: 1rem;
+}
+#send,
+#track,
+.center > button {
+  font-size: 1rem;
+  font-weight: 600;
+}
+#send,
+#add {
+  height: 3.5rem;
+}
+#add {
+  width: 3.5rem;
+  border-radius: 1rem;
+}
+#send {
+  gap: 0.5rem;
+  border-radius: 1rem;
+}
+#send .icon {
+  width: 1rem;
+  height: 1rem;
+  rotate: -90deg;
+}
+#track {
+  height: 3.5rem;
+}
+#knob {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.25rem;
+}
+
+/* Geist (SIL OFL 1.1, see geist-LICENSE.txt), served with the page. Latin only: other scripts use
+   the phone's own font. */
+@font-face {
+  font-family: Geist;
+  src: url("geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }

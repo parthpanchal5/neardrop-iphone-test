@@ -159,12 +159,16 @@ function home() {
   $("pc-state").textContent = !twoWay ? "Ready" : lost ? "Not connected" : "Connected";
   $("pc-check").hidden = !listening;
   $("reconnect").hidden = !lost;
-  $("choose").classList.toggle("compact", files.length > 0);
+  $("ready").hidden = !files.length;
+  $("add").hidden = !files.length;
   $("send").hidden = !files.length;
-  $("send").textContent = `Send ${count(files)} (${size(sum(files))})`;
+  // The same arrow as on the slider, turned to point up.
+  $("send").replaceChildren($("knob").querySelector("svg").cloneNode(true), `Send ${count(files)}`);
+  $("ready").textContent = IOS ? "Ready to send" : `Ready to send · ${size(sum(files))}`;
   // On iPhone and iPad a slide replaces the tap, so nothing is sent by a stray touch.
   $("send").classList.toggle("sr", IOS);
   $("slide").hidden = !IOS || !files.length;
+  $("slide-count").hidden = !IOS || !files.length;
   $("slide-count").textContent = `${count(files)}, ${size(sum(files))}`;
   slideTo(0);
   $("hint").textContent =
@@ -620,6 +624,8 @@ $("choose").addEventListener("click", (event) => {
   if (which) $(which).click();
 });
 $("send").addEventListener("click", send);
+// Beside Send: the system picker offers photos, the camera and files on a phone.
+$("add").addEventListener("click", () => $("picker").click());
 
 /** Where the finger went down, while the knob is being dragged. */
 let grabbed = null;
@@ -729,4 +735,33 @@ if (!linked) {
     }, closes - Date.now());
   }
   connect();
+}
+
+// Colour: one of the palettes in style.css, remembered on this phone.
+const PALETTE = "neardrop.palette";
+const swatches = [...document.querySelectorAll("[data-palette-choice]")];
+function palette(choice) {
+  if (!swatches.some((button) => button.dataset.paletteChoice === choice)) choice = "green";
+  document.documentElement.dataset.palette = choice;
+  for (const button of swatches) {
+    button.setAttribute("aria-pressed", String(button.dataset.paletteChoice === choice));
+  }
+  return choice;
+}
+let chosenPalette = "green";
+try {
+  chosenPalette = localStorage.getItem(PALETTE) ?? chosenPalette;
+} catch {
+  // Storage can be blocked; the default colour still works.
+}
+palette(chosenPalette);
+for (const button of swatches) {
+  button.addEventListener("click", () => {
+    const applied = palette(button.dataset.paletteChoice);
+    try {
+      localStorage.setItem(PALETTE, applied);
+    } catch {
+      // Not remembered, but applied.
+    }
+  });
 }

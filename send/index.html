@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src https:; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src blob:; connect-src https:; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
@@ -43,8 +43,9 @@
 
       <section data-view="home" hidden>
         <div class="head">
+          <span class="device" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 640 512"><path d="M128 32C92.7 32 64 60.7 64 96l0 240 64 0 0-240 384 0 0 240 64 0 0-240c0-35.3-28.7-64-64-64L128 32zM19.2 384C8.6 384 0 392.6 0 403.2 0 445.6 34.4 480 76.8 480l486.4 0c42.4 0 76.8-34.4 76.8-76.8 0-10.6-8.6-19.2-19.2-19.2L19.2 384z"/></svg></span>
           <div>
-            <h2 class="title" tabindex="-1">Send to <span id="pc-name"></span></h2>
+            <h2 class="title" tabindex="-1"><span class="sr">Send to </span><span id="pc-name"></span></h2>
             <p class="state"><span id="pc-check" class="dot" aria-hidden="true"></span><span id="pc-state">Connected</span></p>
           </div>
           <button id="reconnect" type="button" class="quiet" hidden>Reconnect</button>
@@ -53,17 +54,17 @@
         <input id="camera" type="file" accept="image/*,video/*" capture="environment" hidden />
         <input id="picker" type="file" multiple hidden />
         <div class="surface">
-          <ul id="list" class="rows" aria-label="Chosen files"></ul>
           <div id="choose">
-            <svg class="icon add-art" aria-hidden="true" viewBox="0 0 576 512"><path d="M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l180 0c-22.7-31.5-36-70.2-36-112 0-100.6 77.4-183.2 176-191.3l0-38.1c0-17-6.7-33.3-18.7-45.3L290.7 18.7C278.7 6.7 262.5 0 245.5 0L96 0zM357.5 176L264 176c-13.3 0-24-10.7-24-24L240 58.5 357.5 176zM432 544a144 144 0 1 0 0-288 144 144 0 1 0 0 288zm16-208l0 48 48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-48 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48-48 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l48 0 0-48c0-8.8 7.2-16 16-16s16 7.2 16 16z"/></svg>
-            <p class="title">Add your files</p>
-            <button type="button" class="primary" data-pick="photos" title="Photos &amp; videos"><svg class="icon pick-icon" aria-hidden="true" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm64 80a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM272 224c8.4 0 16.1 4.4 20.5 11.5l88 144c4.5 7.4 4.7 16.7 .5 24.3S368.7 416 360 416L88 416c-8.9 0-17.2-5-21.3-12.9s-3.5-17.5 1.6-24.8l56-80c4.5-6.4 11.8-10.2 19.7-10.2s15.2 3.8 19.7 10.2l26.4 37.8 61.4-100.5c4.4-7.1 12.1-11.5 20.5-11.5z"/></svg><span>Photos &amp; videos</span></button>
-            <button type="button" data-pick="picker" title="Files &amp; documents"><svg class="icon pick-icon" aria-hidden="true" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-277.5c0-17-6.7-33.3-18.7-45.3L258.7 18.7C246.7 6.7 230.5 0 213.5 0L64 0zM325.5 176L232 176c-13.3 0-24-10.7-24-24L208 58.5 325.5 176z"/></svg><span>Files &amp; documents</span></button>
-            <button type="button" class="quiet" data-pick="camera" title="Take a photo"><svg class="icon pick-icon" aria-hidden="true" viewBox="0 0 512 512"><path d="M149.1 64.8L138.7 96 64 96C28.7 96 0 124.7 0 160L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64l-74.7 0-10.4-31.2C356.4 45.2 338.1 32 317.4 32L194.6 32c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg><span>Take a photo</span></button>
+            <button type="button" data-pick="photos" title="Photos &amp; videos"><svg class="icon pick-icon" aria-hidden="true" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm64 80a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM272 224c8.4 0 16.1 4.4 20.5 11.5l88 144c4.5 7.4 4.7 16.7 .5 24.3S368.7 416 360 416L88 416c-8.9 0-17.2-5-21.3-12.9s-3.5-17.5 1.6-24.8l56-80c4.5-6.4 11.8-10.2 19.7-10.2s15.2 3.8 19.7 10.2l26.4 37.8 61.4-100.5c4.4-7.1 12.1-11.5 20.5-11.5z"/></svg><span>Photos</span></button>
+            <button type="button" data-pick="picker" title="Files &amp; documents"><svg class="icon pick-icon" aria-hidden="true" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-277.5c0-17-6.7-33.3-18.7-45.3L258.7 18.7C246.7 6.7 230.5 0 213.5 0L64 0zM325.5 176L232 176c-13.3 0-24-10.7-24-24L208 58.5 325.5 176z"/></svg><span>Files</span></button>
+            <button type="button" data-pick="camera" title="Take a photo"><svg class="icon pick-icon" aria-hidden="true" viewBox="0 0 512 512"><path d="M149.1 64.8L138.7 96 64 96C28.7 96 0 124.7 0 160L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64l-74.7 0-10.4-31.2C356.4 45.2 338.1 32 317.4 32L194.6 32c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg><span>Camera</span></button>
           </div>
+          <h3 id="ready" hidden>Ready to send</h3>
+          <ul id="list" class="rows" aria-label="Chosen files"></ul>
           <div class="dock">
+            <p id="slide-count" class="note" hidden></p>
+            <button id="add" type="button" aria-label="Add more files" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 448 512"><path d="M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z"/></svg></button>
             <div id="slide" hidden>
-              <p id="slide-count" class="note"></p>
               <!-- A drag gesture for eyes and fingers; screen readers and keyboards use the button below. -->
               <div id="track" aria-hidden="true">
                 <span>Slide to Send</span>
@@ -135,6 +136,16 @@
         <button type="button" data-theme-choice="light">Light</button>
         <button type="button" data-theme-choice="dark">Dark</button>
         <button type="button" data-theme-choice="system">Auto</button>
+      </div>
+      <div class="palettes" role="group" aria-label="Colour">
+        <button type="button" data-palette="green" data-palette-choice="green"><i aria-hidden="true"></i>Green</button>
+        <button type="button" data-palette="indigo" data-palette-choice="indigo"><i aria-hidden="true"></i>Indigo</button>
+        <button type="button" data-palette="coral" data-palette-choice="coral"><i aria-hidden="true"></i>Coral</button>
+        <button type="button" data-palette="blue" data-palette-choice="blue"><i aria-hidden="true"></i>Blue</button>
+        <button type="button" data-palette="plum" data-palette-choice="plum"><i aria-hidden="true"></i>Plum</button>
+        <button type="button" data-palette="sky" data-palette-choice="sky"><i aria-hidden="true"></i>Sky</button>
+        <button type="button" data-palette="ink" data-palette-choice="ink"><i aria-hidden="true"></i>Ink</button>
+        <button type="button" data-palette="lime" data-palette-choice="lime"><i aria-hidden="true"></i>Lime</button>
       </div>
       <div id="feedback">
         <label><input type="checkbox" name="sounds" /> Sound effects</label>

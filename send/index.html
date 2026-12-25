@@ -2,26 +2,95 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src https:; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
     <title>NearDrop · Send to PC</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <header>
+      <svg class="logo" aria-hidden="true" viewBox="236 224 778 800">
+        <path d="M273 684C267 659 265 633 265 605C265 411 431 254 636 254C828 254 983 410 983 602C983 819 807 999 602 999C583 999 566 998 548 995" />
+        <path d="M358 640V622C358 497 466 394 598 394C729 394 835 500 835 628C835 744 753 844 640 870" />
+        <path d="M455 622C469 573 515 538 568 538C632 538 683 588 683 649C683 693 659 731 622 751" />
+        <path d="M291 766L544 674L493 942Z" />
+      </svg>
+      <h1>NearDrop</h1>
+      <div class="themes" role="group" aria-label="Appearance">
+        <button type="button" data-theme-choice="light">Light</button>
+        <button type="button" data-theme-choice="dark">Dark</button>
+        <button type="button" data-theme-choice="system">Auto</button>
+      </div>
+    </header>
+
     <main>
-      <h1>Send to PC</h1>
-      <p class="muted">Files go straight to your PC over Wi-Fi. Keep this page open while sending.</p>
-      <input id="picker" type="file" multiple hidden />
-      <button id="choose" type="button">Choose photos or files</button>
-      <ul id="list" aria-label="Chosen files"></ul>
-      <button id="send" type="button" class="primary" disabled>Send</button>
-      <button id="cancel" type="button" hidden>Cancel</button>
+      <section id="card" class="state" data-state="waiting">
+        <span class="dot" aria-hidden="true"></span>
+        <div role="status">
+          <h2 id="state">Waiting to connect</h2>
+          <p id="status"></p>
+        </div>
+      </section>
+      <ol id="stages" aria-label="Progress steps" hidden>
+        <li>Connect</li>
+        <li>Accept</li>
+        <li>Send</li>
+        <li>Verify</li>
+        <li>Done</li>
+      </ol>
       <progress id="bar" max="1" value="0" aria-label="Saved on your PC" hidden></progress>
-      <p id="status" role="status"></p>
+
+      <section id="choose" class="pickers" aria-label="Add files">
+        <input id="photos" type="file" accept="image/*,video/*" multiple hidden />
+        <input id="camera" type="file" accept="image/*,video/*" capture="environment" hidden />
+        <input id="picker" type="file" multiple hidden />
+        <button type="button" data-pick="photos">Photos</button>
+        <button type="button" data-pick="camera">Camera</button>
+        <button type="button" data-pick="picker">Files</button>
+      </section>
+      <ul id="list" aria-label="Chosen files"></ul>
+      <p id="total" class="note" hidden></p>
+
+      <div class="actions">
+        <button id="send" type="button" class="primary" disabled>Send</button>
+        <button id="cancel" type="button" hidden>Cancel</button>
+      </div>
+
+      <section id="help" class="help" hidden>
+        <h2>Things to check</h2>
+        <ul>
+          <li>Phone and PC are on the same Wi-Fi, with any VPN off.</li>
+          <li>The code is still open on your PC. If in doubt, show a new one and scan it.</li>
+          <li>Windows Firewall allows NearDrop on private networks.</li>
+          <li>On iPhone: Settings, Privacy &amp; Security, Local Network, allow your browser.</li>
+          <li>iOS is 26.4 or later.</li>
+        </ul>
+      </section>
+
+      <details>
+        <summary>Sound and vibration</summary>
+        <div id="options">
+          <label><input type="checkbox" name="completion" /> Sound when files arrive</label>
+          <label><input type="checkbox" name="connection" /> Sound when connecting and sending</label>
+          <label><input type="checkbox" name="notifications" /> Sound for problems</label>
+          <label><input type="checkbox" name="interaction" /> Click sounds</label>
+          <label id="haptics"><input type="checkbox" name="haptics" /> Vibration</label>
+          <label><input type="checkbox" name="calm" /> Reduce animations</label>
+          <label>Volume <input type="range" name="volume" min="0" max="1" step="0.1" /></label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Technical details</summary>
+        <dl id="facts"></dl>
+        <ol id="log"></ol>
+      </details>
+      <p class="note">Files go straight to your PC over Wi-Fi. Keep this page open while sending.</p>
     </main>
     <script type="module" src="app.js"></script>
   </body>

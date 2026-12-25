@@ -2,22 +2,58 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'"
     />
-    <title>NearDrop connection test</title>
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <title>NearDrop · Connection test</title>
     <link rel="stylesheet" href="test.css" />
   </head>
   <body>
+    <header>
+      <svg class="logo" aria-hidden="true" viewBox="236 224 778 800">
+        <path d="M273 684C267 659 265 633 265 605C265 411 431 254 636 254C828 254 983 410 983 602C983 819 807 999 602 999C583 999 566 998 548 995" />
+        <path d="M358 640V622C358 497 466 394 598 394C729 394 835 500 835 628C835 744 753 844 640 870" />
+        <path d="M455 622C469 573 515 538 568 538C632 538 683 588 683 649C683 693 659 731 622 751" />
+        <path d="M291 766L544 674L493 942Z" />
+      </svg>
+      <h1>NearDrop</h1>
+      <div class="themes" role="group" aria-label="Appearance">
+        <button type="button" data-theme-choice="light">Light</button>
+        <button type="button" data-theme-choice="dark">Dark</button>
+        <button type="button" data-theme-choice="system">Auto</button>
+      </div>
+    </header>
+
     <main>
-      <h1>Connection test</h1>
-      <p>Checks that this phone can reach your PC securely over Wi-Fi. No files are sent.</p>
-      <button id="run" type="button">Run test</button>
-      <ol id="log" aria-live="polite"></ol>
-      <p id="verdict" role="status"></p>
+      <section id="card" class="state" data-state="waiting">
+        <span class="dot" aria-hidden="true"></span>
+        <div role="status">
+          <h2 id="state">Waiting to connect</h2>
+          <p id="verdict">Checks that this phone can reach your PC securely. No files are sent.</p>
+        </div>
+      </section>
+      <div class="actions">
+        <button id="run" type="button" class="primary">Test connection</button>
+      </div>
+      <section id="help" class="help" hidden>
+        <h2>Things to check</h2>
+        <ul>
+          <li>Phone and PC are on the same Wi-Fi, with any VPN off.</li>
+          <li>The test program is still running on your PC. Scan its code again.</li>
+          <li>Windows Firewall allows it on private networks.</li>
+          <li>On iPhone: Settings, Privacy &amp; Security, Local Network, allow your browser.</li>
+          <li>iOS is 26.4 or later.</li>
+        </ul>
+      </section>
+      <details>
+        <summary>Technical details</summary>
+        <dl id="facts"></dl>
+        <ol id="log"></ol>
+      </details>
     </main>
     <script src="test.js"></script>
   </body>

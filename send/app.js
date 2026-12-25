@@ -2,6 +2,18 @@ import { PROTOCOL_VERSION, MAX_DATA, Sha256, control, frame, frames, messages, s
 import { LIMIT, receive } from "./receive.js";
 import { apply, feedback, loadPreferences, savePreferences, unlock } from "./feedback.js";
 import { fileType } from "./filetype.js";
+import { icon } from "./icons.js";
+
+const TYPE_ICONS = {
+  pdf: "file-pdf",
+  doc: "file-word",
+  xls: "file-excel",
+  ppt: "file-powerpoint",
+  zip: "file-zipper",
+  img: "file-image",
+  vid: "file-video",
+  aud: "file-audio",
+};
 
 // The connection details arrive in the URL fragment, which is never sent to the web host.
 const params = new URLSearchParams(location.hash.slice(1));
@@ -16,6 +28,11 @@ const closes = Number(params.get("e")) * 1000 || Infinity;
 const twoWay = params.get("v") === "2";
 
 const $ = (id) => document.getElementById(id);
+
+// iPadOS calls itself a Mac; the touch screen gives it away.
+const IOS =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 // Only private IPv4 addresses: a crafted link must not point this page anywhere else.
 const privateAddress =
@@ -100,12 +117,12 @@ function meter(fraction) {
 }
 
 function art(name) {
-  const { kind, label } = fileType(name);
+  const { kind } = fileType(name);
   const mark = document.createElement("i");
   mark.className = "file-art";
   mark.dataset.kind = kind;
   mark.setAttribute("aria-hidden", "true");
-  mark.textContent = label;
+  mark.append(icon(TYPE_ICONS[kind] ?? "file"));
   return mark;
 }
 
@@ -123,7 +140,7 @@ function picture(file) {
   return image;
 }
 
-function row(icon, name, detail) {
+function row(picture, name, detail) {
   const item = document.createElement("li");
   const text = document.createElement("div");
   const title = document.createElement("span");
@@ -131,7 +148,7 @@ function row(icon, name, detail) {
   title.textContent = name;
   small.textContent = detail;
   text.append(title, small);
-  item.append(icon, text);
+  item.append(picture, text, icon("check", "done-icon"));
   return item;
 }
 
@@ -145,13 +162,18 @@ function home() {
   $("choose").classList.toggle("compact", files.length > 0);
   $("send").hidden = !files.length;
   $("send").textContent = `Send ${count(files)} (${size(sum(files))})`;
+  // On iPhone and iPad a slide replaces the tap, so nothing is sent by a stray touch.
+  $("send").classList.toggle("sr", IOS);
+  $("slide").hidden = !IOS || !files.length;
+  $("slide-count").textContent = `${count(files)}, ${size(sum(files))}`;
+  slideTo(0);
   $("hint").textContent =
     !files.length && listening ? "Files sent from your PC will appear here." : "";
   $("list").replaceChildren(
     ...files.map((file) => {
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.textContent = "✕";
+      remove.append(icon("xmark"));
       remove.setAttribute("aria-label", `Remove ${file.name}`);
       remove.addEventListener("click", () => {
         feedback("removal");
@@ -598,6 +620,34 @@ $("choose").addEventListener("click", (event) => {
   if (which) $(which).click();
 });
 $("send").addEventListener("click", send);
+
+/** Where the finger went down, while the knob is being dragged. */
+let grabbed = null;
+const reach = () => $("track").clientWidth - $("knob").offsetWidth - 8;
+function slideTo(x) {
+  $("knob").style.transform = `translateX(${x}px)`;
+  $("track").style.setProperty("--slid", String(x / Math.max(reach(), 1)));
+}
+const travelled = (event) => Math.min(Math.max(event.clientX - grabbed, 0), reach());
+$("knob").addEventListener("pointerdown", (event) => {
+  grabbed = event.clientX;
+  $("knob").setPointerCapture(event.pointerId);
+  $("track").classList.add("held");
+});
+$("knob").addEventListener("pointermove", (event) => {
+  if (grabbed !== null) slideTo(travelled(event));
+});
+for (const end of ["pointerup", "pointercancel"]) {
+  $("knob").addEventListener(end, (event) => {
+    if (grabbed === null) return;
+    // Only a deliberate release near the far end sends; an interrupted touch never does.
+    const go = end === "pointerup" && travelled(event) >= reach() * 0.9;
+    grabbed = null;
+    $("track").classList.remove("held");
+    slideTo(go ? reach() : 0);
+    if (go) $("send").click();
+  });
+}
 $("cancel").addEventListener("click", () => active?.abort());
 $("again").addEventListener("click", () => (received.length ? saveScreen() : home()));
 $("reconnect").addEventListener("click", connect);

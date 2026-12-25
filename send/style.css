@@ -245,31 +245,19 @@ main,
   color: inherit;
   font-size: 0.8125rem;
 }
-/* A page with a plus on it. */
 .add-art {
-  position: relative;
-  width: 2.25rem;
-  height: 2.75rem;
-  border: 2px solid var(--accent);
-  border-radius: 0.375rem;
-}
-.add-art::after {
-  content: "+";
-  position: absolute;
-  bottom: -0.5rem;
-  left: -0.6rem;
-  display: grid;
-  place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 700;
-  line-height: 1;
+  width: 3rem;
+  height: 3rem;
+  color: var(--accent);
 }
 
-/* Icons are masks, so they take the colour of their tile. */
+/* Icons take the colour of the text around them. */
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: currentColor;
+}
 .tile {
   --tint: var(--accent);
   flex: none;
@@ -286,14 +274,9 @@ main,
   height: 4.5rem;
   border-radius: 1.375rem;
 }
-.tile::after {
-  content: "";
+.tile .icon {
   width: 55%;
   height: 55%;
-  background: currentColor;
-}
-[data-icon="laptop"]::after {
-  clip-path: polygon(12% 14%, 88% 14%, 88% 70%, 100% 76%, 100% 86%, 0 86%, 0 76%, 12% 70%, 12% 24%, 22% 24%, 22% 68%, 78% 68%, 78% 24%, 12% 24%);
 }
 #list:empty {
   display: none;
@@ -333,10 +316,12 @@ ul.rows:not(.card) {
   gap: 0.75rem;
   padding: 0.625rem 0;
 }
-.rows li[data-done="true"]::after {
-  content: "✓";
+.rows .done-icon {
+  display: none;
   color: var(--accent);
-  font-weight: 800;
+}
+.rows li[data-done="true"] .done-icon {
+  display: block;
 }
 .rows li + li {
   border-top: 1px solid var(--border);
@@ -466,9 +451,15 @@ ul.rows:not(.card) {
   width: 1.75rem;
   height: 1.75rem;
 }
-.check::after,
-[data-mark="ok"]::after {
-  content: "✓";
+.mark .icon {
+  display: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+[data-mark="ok"] .if-ok,
+[data-mark="bad"] .if-bad,
+[data-mark="scan"] .if-scan {
+  display: block;
 }
 .mark {
   width: 5rem;
@@ -484,9 +475,6 @@ ul.rows:not(.card) {
   color: var(--error);
   animation: shake 0.4s ease-in-out;
 }
-[data-mark="bad"]::after {
-  content: "!";
-}
 [data-mark="spin"] {
   border: 4px solid var(--soft);
   border-top-color: var(--accent);
@@ -497,9 +485,6 @@ ul.rows:not(.card) {
   border-radius: 1.5rem;
   background: var(--soft);
   color: var(--accent);
-}
-[data-mark="scan"]::after {
-  content: "⌗";
 }
 
 dialog {
@@ -653,4 +638,92 @@ dialog form {
 }
 #choose.compact button {
   min-height: 3rem;
+}
+/* The pickers are words while the box is empty, and icons once it holds files. */
+.pick-icon {
+  display: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+#choose.compact .pick-icon {
+  display: block;
+}
+#choose.compact button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#choose.compact button {
+  position: relative;
+  width: 3.5rem;
+}
+/* A long name stays on one line and ends in an ellipsis. */
+.rows div {
+  grid-template-columns: minmax(0, 1fr);
+}
+.rows div span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Slide to send, shown on iPhone and iPad. */
+#slide p {
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+#track {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 3.75rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: light-dark(var(--accent-fill), #8ce0b4);
+  font-weight: 600;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#track span {
+  opacity: calc(1 - var(--slid, 0) * 1.6);
+}
+#knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.25s;
+}
+#track.held #knob {
+  transition: none;
+  cursor: grabbing;
+}
+/* A keyboard user who tabs to the hidden button gets to see it. */
+#send.sr:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+@media (forced-colors: active) {
+  #track,
+  #knob {
+    border: 2px solid CanvasText;
+  }
+}
+.icon.add-art {
+  width: 3rem;
+  height: 3rem;
 }

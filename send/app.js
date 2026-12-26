@@ -740,7 +740,7 @@ for (const button of document.querySelectorAll("[data-theme-choice]")) {
 
 
 if (!linked) {
-  wait("scan", "Scan the code on your PC", "Open NearDrop on your computer, choose “Receive from phone” and scan the code.");
+  wait("scan", "Scan the code on your PC", "Open NearDrop on your computer, choose “Connect device” and scan the code.");
 } else if (Date.now() > closes) {
   expired();
 } else {

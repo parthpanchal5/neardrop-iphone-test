@@ -4,6 +4,17 @@
   --error: light-dark(#b3261e, #ff99a4);
 }
 :root,
+[data-palette="lunar"] {
+  --background: light-dark(#f5f5f7, #111216);
+  --card: light-dark(#ffffff, #1c1e24);
+  --text: light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#64646b, #b6bac5);
+  --border: light-dark(#dde2ef, #343743);
+  --hero: light-dark(#1d1d1f, #262830);
+  --accent-fill: light-dark(#3458f5, #8599ff);
+  --on-accent: light-dark(#ffffff, #0b0d12);
+  --accent: light-dark(#3458f5, #8599ff);
+}
 [data-palette="green"] {
   --background: light-dark(#f2f2f4, #101412);
   --card: light-dark(#ffffff, #1b211e);
@@ -137,11 +148,12 @@ header {
 .logo {
   width: 1.9rem;
   height: 1.9rem;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 52;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+}
+.logo .ribbon {
+  fill: #6942E8;
+}
+.logo .stem {
+  fill: light-dark(#19152A, #F4F0FF);
 }
 h1 {
   margin: 0 auto 0 0;
@@ -811,7 +823,7 @@ button.primary {
 /* Colour swatches in Settings. */
 .palettes {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
   margin-bottom: 1rem;
 }

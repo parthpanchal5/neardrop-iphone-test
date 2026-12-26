@@ -56,9 +56,15 @@ let listening = false; // the PC can send to this phone right now
 let active = null; // the running transfer's AbortController
 
 const size = (n) => {
-  const units = ["B", "KB", "MB", "GB"];
-  const u = Math.min(units.length - 1, n ? Math.floor(Math.log10(n) / 3) : 0);
-  return `${(n / 1000 ** u).toFixed(u ? 1 : 0)} ${units[u]}`;
+  if (n < 1024) return `${n} ${n === 1 ? "byte" : "bytes"}`;
+  const units = ["KB", "MB", "GB", "TB"];
+  let value = n / 1024;
+  let u = 0;
+  while (value >= 1023.95 && u < units.length - 1) {
+    value /= 1024;
+    u++;
+  }
+  return `${value.toFixed(value < 10 ? 1 : 0).replace(/\.0$/, "")} ${units[u]}`;
 };
 const sum = (list) => list.reduce((total, f) => total + f.size, 0);
 
@@ -740,7 +746,7 @@ for (const button of document.querySelectorAll("[data-theme-choice]")) {
 
 
 if (!linked) {
-  wait("scan", "Scan the code on your PC", "Open NearDrop on your computer, choose “Connect device” and scan the code.");
+  wait("scan", "Scan the code on your PC", "Open NearDrop on your computer, choose “Connect device” (or “Add device”, then “Connect a phone”) and scan the code.");
 } else if (Date.now() > closes) {
   expired();
 } else {
@@ -757,14 +763,14 @@ if (!linked) {
 const PALETTE = "neardrop.palette";
 const swatches = [...document.querySelectorAll("[data-palette-choice]")];
 function palette(choice) {
-  if (!swatches.some((button) => button.dataset.paletteChoice === choice)) choice = "green";
+  if (!swatches.some((button) => button.dataset.paletteChoice === choice)) choice = "lunar";
   document.documentElement.dataset.palette = choice;
   for (const button of swatches) {
     button.setAttribute("aria-pressed", String(button.dataset.paletteChoice === choice));
   }
   return choice;
 }
-let chosenPalette = "green";
+let chosenPalette = "lunar";
 try {
   chosenPalette = localStorage.getItem(PALETTE) ?? chosenPalette;
 } catch {

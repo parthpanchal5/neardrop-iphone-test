@@ -3,6 +3,8 @@ import { LIMIT, receive } from "./receive.js";
 import { TUNES, apply, feedback, loadPreferences, savePreferences, unlock } from "./feedback.js";
 import { fileType } from "./filetype.js";
 import { icon } from "./icons.js";
+import { estimator } from "./eta.js";
+import { walkthrough } from "./walkthrough.js";
 
 const TYPE_ICONS = {
   pdf: "file-pdf",
@@ -78,6 +80,8 @@ function count(list) {
   return `${list.length} ${noun}${list.length === 1 ? "" : "s"}`;
 }
 
+const guide = walkthrough(IOS);
+
 const say = (message) => ($("status").textContent = message);
 
 /** For debugging from a connected computer. The session code is never written. */
@@ -89,7 +93,9 @@ function screen(name) {
   for (const view of document.querySelectorAll("[data-view]")) {
     view.hidden = view.dataset.view !== name;
   }
+  guide.leave(name);
   if (changed) document.querySelector(`[data-view="${name}"] h2`)?.focus({ preventScroll: true });
+  guide.update(name, files.length > 0);
 }
 
 /** The full-screen states with nothing to choose: connecting and everything that stops it. */
@@ -99,21 +105,13 @@ function wait(mark, title, text, retry = false) {
   $("wait-text").textContent = text;
   $("retry").hidden = !retry;
   $("help").hidden = !(mark === "bad");
+  $("walk-help").hidden = !(mark === "bad");
   say(`${title}. ${text}`);
   screen("wait");
 }
 
 const expired = () =>
   wait("bad", "Session expired", "Show a new code on your PC and scan it with this phone.");
-
-/** Marks how far the transfer has really got: 0 Connect, 1 Accept, 2 Send, 3 Verify, 4 Done. */
-function step(current) {
-  [...$("stages").children].forEach((item, i) => {
-    item.dataset.past = String(i < current);
-    if (i === current) item.setAttribute("aria-current", "step");
-    else item.removeAttribute("aria-current");
-  });
-}
 
 /** Shows real progress, or a turning ring while waiting for the other side. */
 function meter(fraction) {
@@ -180,8 +178,6 @@ function home() {
   $("slide-count").hidden = !IOS || !files.length;
   $("slide-count").textContent = `${count(files)}, ${size(sum(files))}`;
   slideTo(0);
-  $("hint").textContent =
-    !files.length && listening ? "Files sent from your PC will appear here." : "";
   $("list").replaceChildren(
     ...files.map((file) => {
       const remove = document.createElement("button");
@@ -357,6 +353,8 @@ function failed(error) {
     );
   }
   feedback(stopped ? "cancelled" : "error");
+  // Only where trying again is possible: an expired code takes the button and the files with it.
+  if (!stopped && files.length && !$("retry").hidden) guide.interrupted("wait");
 }
 
 async function incoming({ manifest }, next, writer) {
@@ -367,9 +365,8 @@ async function incoming({ manifest }, next, writer) {
   // Finish what this phone is sending before asking.
   while (active) await new Promise((resolve) => setTimeout(resolve, 300));
 
-  $("offer-title").textContent = `Your computer wants to send ${count(offered)}`;
-  $("offer-from").textContent = `From ${pcName}`;
-  $("offer-total").textContent = `Total size: ${size(total)}`;
+  $("offer-title").textContent = pcName;
+  $("offer-from").textContent = `wants to send you ${count(offered)} · ${size(total)}`;
   $("offer-files").replaceChildren(
     ...offered.slice(0, 50).map((f) => row(art(f.path), f.path.split("/").pop(), size(f.size))),
   );
@@ -403,8 +400,9 @@ async function incoming({ manifest }, next, writer) {
   $("progress-files").hidden = false;
   $("progress-title").textContent = `Receiving ${count(offered)}…`;
   $("progress-text").textContent = `0 B of ${size(total)}`;
-  step(2);
   meter(0);
+  const left = estimator();
+  $("progress-eta").textContent = "";
   screen("progress");
   say(`Receiving from ${pcName}.`);
   try {
@@ -421,8 +419,9 @@ async function incoming({ manifest }, next, writer) {
         const done = got.reduce((a, b) => a + b, 0);
         meter(total ? done / total : 1);
         $("progress-text").textContent = `${size(done)} of ${size(total)}`;
+        $("progress-eta").textContent = left(done, total);
         rows.forEach((item, i) => (item.dataset.done = String(got[i] === offered[i].size)));
-        if (done === total) step(3);
+        if (done === total) $("progress-title").textContent = "Checking the files…";
       },
     });
     received = received.concat(arrived);
@@ -495,7 +494,7 @@ async function transfer(signal) {
   $("progress-files").hidden = true;
   $("progress-title").textContent = `Sending to ${pcName}`;
   $("progress-text").textContent = "Connecting…";
-  step(0);
+  $("progress-eta").textContent = "";
   meter(null);
   screen("progress");
   say(`Connecting to ${pcName}.`);
@@ -522,7 +521,6 @@ async function transfer(signal) {
         },
       }),
     );
-    step(1);
     $("progress-text").textContent = `Waiting for you to accept on ${pcName}…`;
     say(`Waiting for you to accept on ${pcName}.`);
     const answer = await until(next());
@@ -532,11 +530,13 @@ async function transfer(signal) {
     // Replies are read while sending. Progress is only what the PC has saved to disk.
     let failure = null;
     const saved = new Array(chosen.length).fill(0);
+    const left = estimator();
     const showProgress = () => {
       const done = saved.reduce((a, b) => a + b, 0);
       const whole = chosen.filter((f, i) => saved[i] === f.size && f.size).length;
       meter(total ? done / total : 1);
       $("progress-text").textContent = `${whole} of ${count(chosen)} sent · ${size(done)} of ${size(total)}`;
+      $("progress-eta").textContent = left(done, total);
     };
     const finished = (async () => {
       for (;;) {
@@ -555,7 +555,6 @@ async function transfer(signal) {
     finished.catch((error) => (failure = error));
 
     note("Accepted on the PC");
-    step(2);
     showProgress();
     say(`Sending to ${pcName}.`);
     feedback("transferStarted");
@@ -578,8 +577,8 @@ async function transfer(signal) {
         await write(control({ FileEnd: { file: index, sha256: sha.digest() } }));
       }
       await write(control("Done"));
-      step(3);
       $("progress-text").textContent = "Checking on your PC…";
+      $("progress-eta").textContent = "";
       say("Checking on your PC.");
       note("All data handed to the connection");
     } catch (error) {
@@ -609,10 +608,11 @@ async function send() {
   try {
     const chosen = files;
     await transfer(active.signal);
-    step(4);
     files = [];
-    $("done-title").textContent = `Sent ${count(chosen)}`;
-    $("done-text").textContent = `Transfer complete. Checked on ${pcName}.`;
+    // Files from the computer that are still unsaved come first.
+    $("again").textContent = received.length ? "Save received files" : "Send more files";
+    $("done-title").textContent = chosen.length === 1 ? "File sent" : "Files sent";
+    $("done-text").textContent = `${count(chosen)} ${chosen.length === 1 ? "is" : "are"} on ${pcName}, checked and complete.`;
     say(`Sent. ${$("done-text").textContent}`);
     screen("done");
     feedback("transferCompleted");
@@ -705,7 +705,12 @@ for (const input of $("feedback").querySelectorAll("input")) {
   input.addEventListener("change", () => {
     for (const name of names) preferences[name] = input.checked;
     savePreferences(preferences);
+    showTunes();
   });
+}
+function showTunes() {
+  const on = SOUNDS.some((name) => preferences[name]);
+  for (const button of $("tunes").children) button.disabled = !on;
 }
 // The tune for a device connecting; tapping one plays it.
 for (const [tune, name] of TUNES) {
@@ -723,7 +728,13 @@ for (const [tune, name] of TUNES) {
   });
   $("tunes").append(button);
 }
+showTunes();
 $("more").addEventListener("click", () => $("options").showModal());
+$("replay").addEventListener("click", () => {
+  $("options").close();
+  guide.replay(document.body.dataset.screen);
+});
+$("walk-help").addEventListener("click", () => guide.help("wait"));
 
 // Appearance: follow the system unless the user picks one.
 const THEME = "neardrop.theme";
@@ -767,10 +778,20 @@ if (!linked) {
   connect();
 }
 
-// Colour: one of the palettes in style.css, remembered on this phone.
+// Theme: one of the five in style.css, remembered on this phone. Colour choices saved by earlier
+// versions move to the nearest theme.
+const RENAMED = {
+  green: "aurora",
+  lime: "aurora",
+  coral: "solstice",
+  blue: "glacier",
+  sky: "glacier",
+  ink: "eclipse",
+};
 const PALETTE = "neardrop.palette";
 const swatches = [...document.querySelectorAll("[data-palette-choice]")];
 function palette(choice) {
+  choice = RENAMED[choice] ?? choice;
   if (!swatches.some((button) => button.dataset.paletteChoice === choice)) choice = "lunar";
   document.documentElement.dataset.palette = choice;
   for (const button of swatches) {

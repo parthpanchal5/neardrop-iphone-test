@@ -1,103 +1,38 @@
-/* Five colour palettes, chosen in Settings. Each has a light and a dark side, and two hues of
-   ambient light. */
+/* Scales. Spacing is on an 8-point grid (4 only as a half step inside a control). */
 :root {
-  color-scheme: light dark;
-  --error: light-dark(#b3261e, #ff99a4);
-}
-:root,
-[data-palette="lunar"] {
-  --background: light-dark(#f5f5f7, #111216);
-  --card: light-dark(#ffffff, #1c1e24);
-  --text: light-dark(#1d1d1f, #f5f5f7);
-  --muted: light-dark(#55555e, #b6bac5);
-  --border: light-dark(#dde2ef, #343743);
-  --hero: light-dark(#12163a, #171b33);
-  --accent-fill: light-dark(#3458f5, #8599ff);
-  --on-accent: light-dark(#ffffff, #0b0d12);
-  --accent: light-dark(#3458f5, #8599ff);
-  --glow: #5b7cff;
-  --glow-2: #9b6bff;
-}
-[data-palette="green"] {
-  --background: light-dark(#f2f4f3, #101412);
-  --card: light-dark(#ffffff, #1b211e);
-  --text: light-dark(#111113, #f1f5f3);
-  --muted: light-dark(#505a55, #a9b6af);
-  --border: light-dark(#e3e9e6, #2b332f);
-  --hero: light-dark(#0c2a1d, #12291e);
-  --accent-fill: light-dark(#1a7046, #7ee2a8);
-  --on-accent: light-dark(#ffffff, #062b18);
-  --accent: light-dark(#1a7046, #7ee2a8);
-  --glow: #2fbf78;
-  --glow-2: #2aa9b8;
-}
-[data-palette="coral"] {
-  --background: light-dark(#fbf3f0, #160f0d);
-  --card: light-dark(#ffffff, #241a17);
-  --text: light-dark(#27140f, #faefeb);
-  --muted: light-dark(#6a5750, #c2ada6);
-  --border: light-dark(#f1e7e3, #3a2b26);
-  --hero: light-dark(#3b1a12, #3a1c14);
-  --accent-fill: light-dark(#b23b0a, #fdba8c);
-  --on-accent: light-dark(#ffffff, #3d1404);
-  --accent: light-dark(#b23b0a, #fdba8c);
-  --glow: #ff7a45;
-  --glow-2: #e0457b;
-}
-[data-palette="plum"] {
-  --background: light-dark(#f8f1fa, #140f17);
-  --card: light-dark(#ffffff, #221a27);
-  --text: light-dark(#24122b, #f8f2fa);
-  --muted: light-dark(#63516a, #b7a9bd);
-  --border: light-dark(#efe5f2, #342a3a);
-  --hero: light-dark(#321240, #2e1539);
-  --accent-fill: light-dark(#86269e, #e9a8f5);
-  --on-accent: light-dark(#ffffff, #2a0c33);
-  --accent: light-dark(#86269e, #e9a8f5);
-  --glow: #c253e0;
-  --glow-2: #6d5cff;
-}
-[data-palette="ink"] {
-  --background: light-dark(#f4f4f5, #0a0a0a);
-  --card: light-dark(#ffffff, #1a1a1c);
-  --text: light-dark(#0a0a0a, #fafafa);
-  --muted: light-dark(#52525a, #a1a1aa);
-  --border: light-dark(#e4e4e7, #2c2c30);
-  --hero: light-dark(#0a0a0a, #18181b);
-  --accent-fill: light-dark(#0a0a0a, #fafafa);
-  --on-accent: light-dark(#ffffff, #0a0a0a);
-  --accent: light-dark(#0a0a0a, #fafafa);
-  --glow: #8b8b96;
-  --glow-2: #5c5c66;
-}
+  --s-half: 0.25rem; /* 4 */
+  --s1: 0.5rem; /* 8 */
+  --s2: 1rem; /* 16 */
+  --s3: 1.5rem; /* 24 */
+  --s4: 2rem; /* 32 */
+  --s5: 2.5rem; /* 40 */
+  --s6: 3rem; /* 48 */
+  --s7: 3.5rem; /* 56: the main buttons */
+  --s8: 4rem; /* 64 */
+  --s10: 5rem; /* 80 */
+  --s12: 6rem; /* 96 */
+  /* Type: phone size first, growing to the desktop size on wide screens. */
+  --t-hero: clamp(2.25rem, 0.99rem + 3.27vw, 3.5rem); /* 36 to 56 */
+  --t-page: clamp(1.75rem, 0.99rem + 1.96vw, 2.5rem); /* 28 to 40 */
+  --t-section: clamp(1.375rem, 1.25rem + 0.33vw, 1.5rem); /* 22 to 24 */
+  --t-component: clamp(1.125rem, 1rem + 0.33vw, 1.25rem); /* 18 to 20 */
+  --t-body: 1rem;
+  --t-support: 0.875rem;
+  --t-caption: 0.75rem;
+  --t-button: 0.9375rem;
+  --r1: 0.75rem; /* 12: controls */
+  --r2: 1rem; /* 16: panels and sheets */
+  --gutter: 1rem;
+  --top: max(0.5rem, env(safe-area-inset-top));
+  --tour-text: var(--text);
+  --tour-muted: var(--muted-text);
 
-/* Scales. Spacing is on an 8-point grid (4 only as a half step inside a control).
-   Type: 13, 15, 17, 22, 28, 40. */
-:root {
-  --s-half: 0.25rem;
-  --s1: 0.5rem;
-  --s2: 1rem;
-  --s3: 1.5rem;
-  --s4: 2rem;
-  --s6: 3rem;
-  --t-caption: 0.8125rem;
-  --t-body: 0.9375rem;
-  --t-action: 1.0625rem;
-  --t-title: 1.375rem;
-  --t-hero: 1.75rem;
-  --t-display: 2.5rem;
-  --r1: 1rem;
-  --r2: 1.5rem;
-  --r3: 2rem;
-  --gutter: 1.5rem;
-  --top: max(1rem, env(safe-area-inset-top));
-
-  --soft: color-mix(in srgb, var(--accent) 14%, var(--card));
-  /* Glass: two layers. Surfaces rest on the light; bars and sheets float above them. */
-  --glass: color-mix(in srgb, var(--card) 68%, transparent);
-  --glass-high: color-mix(in srgb, var(--card) 84%, transparent);
-  --edge: light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 10%));
-  --lift: 0 0.5rem 1.5rem light-dark(rgb(20 20 40 / 8%), rgb(0 0 0 / 32%));
+  --soft: color-mix(in srgb, var(--accent) 12%, var(--card));
+  /* Glass: the panel, and the settings sheet above it. Nothing inside them is glass again. */
+  --glass: color-mix(in srgb, var(--card) 80%, transparent);
+  --glass-high: color-mix(in srgb, var(--card) 88%, transparent);
+  --edge: var(--border);
+  --lift: 0 0.5rem 1.5rem light-dark(rgb(20 20 40 / 6%), rgb(0 0 0 / 24%));
   --blur: blur(24px) saturate(160%);
 }
 :root[data-theme="light"] {
@@ -119,15 +54,15 @@ body {
   display: flex;
   flex-direction: column;
   margin: 0 auto;
-  max-width: 30rem;
+  max-width: 32rem;
   min-height: 100dvh;
-  padding: var(--top) max(var(--gutter), env(safe-area-inset-right)) max(var(--s3), env(safe-area-inset-bottom))
+  padding: var(--top) max(var(--gutter), env(safe-area-inset-right)) max(var(--s2), env(safe-area-inset-bottom))
     max(var(--gutter), env(safe-area-inset-left));
   color: var(--text);
-  font: var(--t-body) / 1.5rem Geist, -apple-system, "Segoe UI Variable Text", system-ui, sans-serif;
+  font: var(--t-body) / 1.5 Geist, -apple-system, "Segoe UI Variable Text", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-/* Ambient light: two soft pools of the palette's colour behind everything. */
+/* Ambient light belongs to the page, not to the controls on it. */
 body::before {
   content: "";
   position: fixed;
@@ -135,17 +70,14 @@ body::before {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(28rem 24rem at 100% 8%, color-mix(in srgb, var(--glow) 24%, transparent), transparent 70%),
-    radial-gradient(32rem 28rem at 0% 88%, color-mix(in srgb, var(--glow-2) 20%, transparent), transparent 70%);
+    radial-gradient(40rem 24rem at 50% 0%, color-mix(in srgb, var(--glow) 12%, transparent), transparent 70%),
+    linear-gradient(var(--sky), var(--background) 64%);
 }
 header {
-  position: relative;
-  z-index: 2;
   display: flex;
   align-items: center;
   gap: var(--s1);
   height: var(--s6);
-  margin-bottom: var(--s2);
 }
 .logo {
   width: var(--s4);
@@ -158,20 +90,26 @@ header {
   fill: light-dark(#19152a, #f4f0ff);
 }
 .gear {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+svg.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 h1 {
   margin: 0 auto 0 0;
-  font-size: var(--t-action);
+  font-size: var(--t-component);
   font-weight: 600;
 }
 h2 {
   margin: var(--s3) 0 var(--s1);
-  font-size: var(--t-hero);
+  font-size: var(--t-page);
   font-weight: 600;
-  line-height: 2rem;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -181,7 +119,7 @@ h2:focus {
 }
 h3 {
   margin: var(--s3) 0 var(--s1);
-  color: var(--muted);
+  color: var(--muted-text);
   font-size: var(--t-caption);
   font-weight: 500;
   line-height: 1rem;
@@ -191,8 +129,8 @@ p {
 }
 .note,
 small {
-  color: var(--muted);
-  font-size: var(--t-caption);
+  color: var(--muted-text);
+  font-size: var(--t-support);
   line-height: 1.25rem;
 }
 
@@ -203,14 +141,13 @@ button {
   gap: var(--s1);
   min-height: var(--s6);
   padding: 0 var(--s3);
-  border: 1px solid var(--edge);
+  border: 1px solid var(--border);
   border-radius: var(--r1);
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
+  background: transparent;
   color: inherit;
   font: inherit;
-  font-weight: 600;
+  font-size: var(--t-button);
+  font-weight: 500;
   touch-action: manipulation;
   transition: transform 0.12s;
 }
@@ -222,7 +159,6 @@ button.primary {
   border-color: transparent;
   background: var(--accent-fill);
   color: var(--on-accent);
-  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--glow) 36%, transparent);
 }
 button.soft {
   border-color: transparent;
@@ -232,9 +168,6 @@ button.soft {
 button.quiet {
   padding: 0 var(--s2);
   border-color: transparent;
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
   color: inherit;
 }
 button:disabled {
@@ -247,9 +180,7 @@ button:disabled {
 #more {
   width: var(--s6);
   padding: 0;
-  border-radius: 50%;
-  border-color: var(--edge);
-  background: var(--glass);
+  border-color: transparent;
 }
 .sr {
   position: absolute;
@@ -265,29 +196,70 @@ main,
   flex: 1;
   flex-direction: column;
 }
+/* The panel: the one pane of glass on a screen. */
+.surface {
+  border: 1px solid var(--edge);
+  border-radius: var(--r2);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--lift);
+}
 .center {
   display: flex;
   flex-direction: column;
   align-items: center;
+  flex: 1;
+  min-height: 0;
   text-align: center;
 }
+/* Content sits in the middle of the room left; the buttons stay at the bottom. */
+.center > button[hidden] + button:not([hidden]) {
+  margin-top: auto;
+}
+.center:not(:has(> button:not([hidden]))) {
+  justify-content: center;
+}
+.center:not(:has(> button:not([hidden]))) > :first-child {
+  margin-top: 0;
+}
+.center > :first-child {
+  margin-top: auto;
+}
+.center > button:first-of-type {
+  margin-top: auto;
+}
+body:is([data-screen="offer"], [data-screen="progress"], [data-screen="save"]) {
+  height: 100dvh;
+}
+/* Lets a long list shrink and scroll, so that the buttons under it stay in view. */
+body:is([data-screen="offer"], [data-screen="progress"], [data-screen="save"]) main {
+  min-height: 0;
+}
+.center > .rows,
+.center > .card:has(.rows) {
+  flex: 0 1 auto;
+  min-height: var(--s10);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .center > button,
 .center > .card {
   align-self: stretch;
 }
 .center > button {
-  margin-top: var(--s2);
-  min-height: 3.5rem;
-  font-size: var(--t-action);
+  min-height: var(--s7);
 }
-.center > button.primary {
-  margin-top: var(--s2);
+.center > button ~ button {
+  margin-top: var(--s1);
+}
+/* A second choice sits back. */
+.center > button:not(.primary, .soft) {
+  min-height: var(--s6);
 }
 .center > h2 {
   margin-bottom: 0;
-}
-[data-view="save"] > button {
-  margin-top: var(--s1);
 }
 [data-view="save"] > .card,
 [data-view="save"] > h2,
@@ -295,70 +267,50 @@ main,
 [data-view="offer"] > .card {
   margin-top: var(--s2);
 }
+/* Lists inside the panel are ruled off, not boxed. */
 .card {
   margin: var(--s3) 0 0;
-  padding: var(--s1) var(--s2);
-  border: 1px solid var(--edge);
-  border-radius: var(--r2);
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: var(--lift);
+  padding: 0;
+  border-block: 1px solid var(--border);
   text-align: left;
 }
 .help {
-  padding: var(--s2) var(--s2) var(--s2) var(--s4);
-  color: var(--muted);
+  padding: var(--s2) 0 var(--s2) var(--s3);
+  color: var(--muted-text);
+  font-size: var(--t-support);
 }
 .help li + li {
   margin-top: var(--s1);
 }
 
-/* Home. A full-bleed hero names the computer you are sending to. It runs up behind the header. */
-body[data-screen="home"] header {
-  color: #fff;
+/* One layout for every screen: header, content, and the actions within reach of a thumb. */
+[data-view="home"] {
+  justify-content: center;
+  gap: var(--s3);
+  padding-bottom: var(--s8);
 }
-body[data-screen="home"] .logo .stem {
-  fill: #f4f0ff;
-}
-body[data-screen="home"] #more {
-  border-color: rgb(255 255 255 / 16%);
-  background: rgb(255 255 255 / 12%);
-}
+/* The computer you are sending to is the focal point. */
 .head {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: var(--s2);
-  margin: calc(-1 * (var(--top) + 4rem)) calc(50% - 50vw) 0;
-  padding: calc(var(--top) + 6rem) max(var(--gutter), calc(50vw - 15rem + var(--gutter))) 4.5rem;
-  border-radius: 0 0 var(--r3) var(--r3);
-  background:
-    radial-gradient(20rem 16rem at 88% 24%, color-mix(in srgb, var(--glow) 56%, transparent), transparent 70%),
-    radial-gradient(22rem 16rem at 8% 100%, color-mix(in srgb, var(--glow-2) 40%, transparent), transparent 70%),
-    var(--hero);
-  color: #fff;
-}
-.head > div {
-  flex: 1;
-  min-width: 0;
+  text-align: center;
 }
 .device {
+  position: relative;
   display: grid;
-  flex: none;
   place-items: center;
-  width: 4rem;
-  height: 4rem;
-  border: 1px solid rgb(255 255 255 / 20%);
-  border-radius: var(--r2);
-  background: rgb(255 255 255 / 12%);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: 0 0 2rem color-mix(in srgb, var(--glow) 56%, transparent);
+  width: var(--s12);
+  height: var(--s12);
+  margin-bottom: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
 }
 .device .icon {
-  width: 2rem;
-  height: 2rem;
+  width: var(--s6);
+  height: var(--s6);
+  color: var(--text);
 }
 .title {
   display: -webkit-box;
@@ -367,62 +319,130 @@ body[data-screen="home"] #more {
   overflow: hidden;
   margin: 0;
   font-size: var(--t-hero);
-  line-height: 2rem;
+  line-height: 1.15;
 }
 .state {
-  margin: var(--s-half) 0 0;
-  color: rgb(255 255 255 / 88%);
-  font-size: var(--t-caption);
-  line-height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  margin: var(--s1) 0 0;
+  color: var(--muted-text);
+  font-size: var(--t-body);
 }
-.head .dot {
-  display: none;
+.state .dot {
+  width: var(--s1);
+  height: var(--s1);
+  border-radius: 50%;
+  background: var(--success);
 }
-.head button.quiet {
-  flex-basis: calc(100% - 5rem);
-  margin-left: 5rem;
-  border-color: rgb(255 255 255 / 20%);
-  background: rgb(255 255 255 / 12%);
-  color: #fff;
+.state:has(.dot[hidden])::before {
+  content: "";
+  width: var(--s1);
+  height: var(--s1);
+  border-radius: 50%;
+  background: var(--warning);
+}
+.head button {
+  margin-top: var(--s1);
+}
+/* With files chosen the headline folds into a row and the list gets the height. */
+[data-view="home"]:has(#ready:not([hidden])) {
+  justify-content: flex-start;
+  gap: var(--s2);
+  padding-bottom: 0;
+}
+[data-view="home"]:has(#ready:not([hidden])) .head {
+  flex-flow: row wrap;
+  column-gap: var(--s2);
+  padding: var(--s1) var(--s1) 0;
+  text-align: left;
+}
+[data-view="home"]:has(#ready:not([hidden])) .device {
+  width: var(--s6);
+  height: var(--s6);
+  margin: 0;
+}
+[data-view="home"]:has(#ready:not([hidden])) .device .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-view="home"]:has(#ready:not([hidden])) .title {
+  font-size: var(--t-section);
+}
+[data-view="home"]:has(#ready:not([hidden])) .state {
+  justify-content: flex-start;
+  margin: 0;
+  font-size: var(--t-support);
 }
 
 .surface {
-  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
+  padding: var(--s2);
 }
-/* The three ways to add sit half over the hero, so the glass has something to blur. */
 #choose {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s1);
-  margin-top: -2.5rem;
 }
 #choose button {
+  justify-content: flex-start;
+  gap: var(--s2);
+  min-height: var(--s8);
+  padding: 0 var(--s1);
+  border: 0;
+  border-radius: var(--r1);
+  font-size: var(--t-body);
+}
+#choose button + button {
+  position: relative;
+}
+#choose button + button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: var(--s1);
+  left: var(--s7);
+  border-top: 1px solid var(--border);
+}
+@media (hover: hover) {
+  #choose button:hover {
+    background: var(--soft);
+  }
+}
+/* Until something is chosen the panel is only as tall as the list. */
+.surface:has(#ready[hidden]) {
+  flex: none;
+  min-height: 0;
+}
+/* Once it is, Send takes over and the three fold into a row. */
+.surface:has(#ready:not([hidden])) #choose {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s1);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--s1);
+}
+.surface:has(#ready:not([hidden])) #choose button {
   flex-direction: column;
-  min-height: 6rem;
-  padding: 0 var(--s-half);
-  background: var(--glass-high);
-  border-radius: var(--r2);
-  box-shadow: var(--lift);
+  justify-content: center;
+  gap: var(--s-half);
+  padding: 0;
   font-size: var(--t-caption);
-  font-weight: 500;
   line-height: 1rem;
-  text-wrap: balance;
+}
+.surface:has(#ready:not([hidden])) #choose button::before {
+  display: none;
 }
 
 /* Icons take the colour of the text around them. */
 .icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
   flex: none;
   fill: currentColor;
 }
 .pick-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--accent);
+  color: var(--muted-text);
 }
 .tile {
   --tint: var(--accent);
@@ -436,15 +456,19 @@ body[data-screen="home"] #more {
   color: var(--tint);
 }
 .tile.big {
-  width: 5rem;
-  height: 5rem;
+  width: var(--s8);
+  height: var(--s8);
+  background: transparent;
   margin-top: var(--s1);
-  border-radius: var(--r3);
-  box-shadow: 0 0 3rem color-mix(in srgb, var(--glow) 40%, transparent);
+  border-radius: var(--r2);
 }
 .tile .icon {
-  width: 50%;
-  height: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.tile.big .icon {
+  width: var(--s6);
+  height: var(--s6);
 }
 
 .rows {
@@ -497,35 +521,9 @@ ul.rows:not(.card) {
 #list:empty {
   display: none;
 }
-/* Before anything is chosen, say what goes here. */
-.empty {
-  display: none;
-}
-#list:empty + .empty {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-half);
-  margin: 0;
-  padding: var(--s4) var(--s3);
-  color: var(--muted);
-  text-align: center;
-  text-wrap: balance;
-}
-.empty strong {
-  color: var(--text);
-  font-size: var(--t-action);
-}
-/* The list keeps its glass without a blur of its own: it scrolls, and blurring it costs frames. */
 ul#list.rows {
   margin: 0;
-  padding: 0 var(--s2);
-  border: 1px solid var(--edge);
-  border-radius: var(--r2);
-  background: var(--glass);
-  box-shadow: var(--lift);
+  padding: 0;
 }
 #list li {
   animation: arrive 0.3s ease-out backwards;
@@ -538,10 +536,7 @@ ul#list.rows {
   width: var(--s6);
   padding: 0;
   border: 0;
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  color: var(--muted);
+  color: var(--muted-text);
 }
 #list button .icon {
   width: 1rem;
@@ -556,7 +551,7 @@ ul#list.rows {
   color: light-dark(color-mix(in srgb, var(--tint) 80%, black), color-mix(in srgb, var(--tint) 45%, white));
   font-size: var(--t-caption);
   font-style: normal;
-  font-weight: 800;
+  font-weight: 600;
 }
 .file-art[data-kind="pdf"] { --tint: #e0383e; }
 .file-art[data-kind="doc"] { --tint: #2f7fd6; }
@@ -571,15 +566,13 @@ ul#list.rows {
   position: relative;
   width: 12rem;
   height: 12rem;
-  margin-top: var(--s4);
+  margin-top: var(--s1);
   border-radius: 50%;
-  box-shadow: 0 0 4rem color-mix(in srgb, var(--glow) 32%, transparent);
 }
 .ring svg {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: var(--glass);
   transform: rotate(-90deg);
 }
 .ring circle {
@@ -598,46 +591,22 @@ ul#list.rows {
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: var(--t-display);
+  font-size: var(--t-page);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
 }
 .ring[data-waiting] svg {
   animation: spin 1.4s linear infinite;
 }
-#stages {
-  display: flex;
-  align-self: stretch;
-  gap: var(--s-half);
-  margin: var(--s3) 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--muted);
-  font-size: var(--t-caption);
-  line-height: 1rem;
-}
-#stages li {
-  flex: 1;
-  padding-top: var(--s1);
-  border-top: 4px solid var(--border);
-  border-radius: 2px;
-  transition: border-color 0.3s;
-}
-#stages li[data-past="true"],
-#stages li[aria-current] {
-  border-color: var(--accent);
-}
-#stages li[aria-current] {
-  color: var(--text);
-  font-weight: 700;
-}
 .tip {
-  align-self: stretch;
-  margin-top: var(--s3);
-  padding: var(--s2);
-  border: 1px solid var(--edge);
-  border-radius: var(--r1);
-  background: var(--glass);
+  margin: var(--s3) 0 0;
+  color: var(--muted-text);
+  font-size: var(--t-support);
+}
+#progress-eta {
+  margin: 0;
+  min-height: 1.25rem;
 }
 .check,
 .mark {
@@ -646,23 +615,20 @@ ul#list.rows {
   border-radius: 50%;
   background: var(--accent-fill);
   color: var(--on-accent);
-  font-weight: 700;
+  font-weight: 600;
 }
 .check {
   width: var(--s4);
   height: var(--s4);
 }
 .mark {
-  width: 6rem;
-  height: 6rem;
-  margin-top: var(--s2);
-  font-size: var(--t-display);
-  box-shadow: 0 0 3rem color-mix(in srgb, var(--glow) 48%, transparent);
+  width: var(--s12);
+  height: var(--s12);
 }
 .mark .icon {
   display: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--s5);
+  height: var(--s5);
 }
 [data-mark="ok"] .if-ok,
 [data-mark="bad"] .if-bad,
@@ -670,7 +636,11 @@ ul#list.rows {
   display: block;
 }
 [data-mark="ok"] {
-  animation: pop 0.45s cubic-bezier(0.34, 1.3, 0.5, 1) backwards;
+  background: var(--success);
+  color: light-dark(#ffffff, #06281a);
+  animation:
+    pop 0.45s cubic-bezier(0.34, 1.3, 0.5, 1) backwards,
+    ripple 0.8s ease-out 0.35s;
 }
 [data-mark="bad"] {
   background: color-mix(in srgb, var(--error) 16%, var(--card));
@@ -685,12 +655,13 @@ ul#list.rows {
   animation: spin 0.9s linear infinite;
 }
 [data-mark="scan"] {
-  border-radius: var(--r3);
-  background: var(--soft);
+  background: transparent;
   color: var(--accent);
+  box-shadow: none;
 }
 
-/* The Send bar stays at the bottom while a long list scrolls behind it, edge to edge. */
+/* The Send bar stays at the bottom while a long list scrolls behind it. It is solid: it lies on the
+   panel's glass already. */
 .dock {
   position: sticky;
   z-index: 1;
@@ -699,18 +670,14 @@ ul#list.rows {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: var(--s1);
-  margin: auto calc(50% - 50vw) 0;
-  padding: var(--s2) max(var(--gutter), calc(50vw - 15rem + var(--gutter))) max(var(--s2), env(safe-area-inset-bottom));
-  border-top: 1px solid var(--edge);
-  background: var(--glass-high);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
+  margin: auto calc(-1 * var(--s2)) calc(-1 * var(--s2));
+  padding: var(--s2) var(--s2) max(var(--s2), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--r2) var(--r2);
+  background: var(--card);
 }
 .dock:not(:has(> button:not([hidden]))) {
   display: none;
-}
-body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
-  padding-bottom: 0;
 }
 #slide-count {
   grid-column: 1 / -1;
@@ -720,8 +687,8 @@ body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
 #add {
   grid-column: 1;
   border-color: var(--border);
-  width: 3.5rem;
-  height: 3.5rem;
+  width: var(--s7);
+  height: var(--s7);
   padding: 0;
 }
 #slide,
@@ -729,8 +696,7 @@ body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
   grid-column: 2;
 }
 #send {
-  height: 3.5rem;
-  font-size: var(--t-action);
+  height: var(--s7);
 }
 #send .icon {
   width: 1rem;
@@ -746,13 +712,13 @@ body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
   position: relative;
   display: grid;
   place-items: center;
-  height: 3.5rem;
-  border: 1px solid var(--edge);
-  border-radius: 999px;
+  height: var(--s7);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
   background: var(--soft);
   color: var(--accent);
-  font-size: var(--t-action);
-  font-weight: 600;
+  font-size: var(--t-button);
+  font-weight: 500;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -761,16 +727,15 @@ body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
 }
 #knob {
   position: absolute;
-  top: 3px;
+  top: 3px; /* inside the 1px border: 4px from the edge */
   left: 3px;
   display: grid;
   place-items: center;
   width: var(--s6);
   height: var(--s6);
-  border-radius: 50%;
+  border-radius: var(--r1);
   background: var(--accent-fill);
   color: var(--on-accent);
-  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--glow) 56%, transparent);
   cursor: grab;
   touch-action: none;
   transition: transform 0.25s;
@@ -787,23 +752,17 @@ body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
   height: auto;
   clip-path: none;
 }
-#hint:empty {
-  display: none;
-}
-#hint:not(:empty) {
-  margin-top: var(--s2);
-  text-align: center;
-}
 
 /* The settings sheet: the higher layer of glass. */
 dialog {
   width: min(30rem, 100%);
+  max-width: 100%;
   max-height: 85dvh;
   margin: auto auto 0;
   padding: var(--s1) var(--s3) max(var(--s3), env(safe-area-inset-bottom));
   border: 1px solid var(--edge);
   border-bottom: 0;
-  border-radius: var(--r3) var(--r3) 0 0;
+  border-radius: var(--r2) var(--r2) 0 0;
   background: var(--glass-high);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
@@ -813,9 +772,29 @@ dialog::backdrop {
   background: rgb(0 0 0 / 40%);
 }
 dialog h2 {
-  font-size: var(--t-title);
+  margin-top: var(--s2);
+  font-size: var(--t-section);
+}
+dialog h3 {
+  margin: var(--s3) 0 var(--s1);
+  color: var(--text);
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+.grabber {
+  width: var(--s5);
+  height: var(--s-half);
+  margin: var(--s-half) auto 0;
+  border-radius: var(--s-half);
+  background: var(--border);
+}
+#replay {
+  width: 100%;
+  margin-top: var(--s3);
 }
 dialog form {
+  position: sticky;
+  bottom: 0;
   display: grid;
   margin-top: var(--s3);
 }
@@ -823,7 +802,7 @@ dialog form {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--s-half);
-  margin-block: var(--s2);
+  margin: 0;
   padding: var(--s-half);
   border-radius: var(--r1);
   background: color-mix(in srgb, var(--text) 8%, transparent);
@@ -831,10 +810,8 @@ dialog form {
 .themes button {
   padding: 0;
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: var(--s1);
   background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 .themes button[aria-pressed="true"] {
   background: var(--card);
@@ -845,17 +822,13 @@ dialog form {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--s-half);
-  margin-bottom: var(--s3);
 }
 .palettes button {
   flex-direction: column;
   gap: var(--s1);
-  min-height: 4.5rem;
+  min-height: var(--s10);
   padding: var(--s1) 0;
   border: 2px solid transparent;
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
   font-size: var(--t-caption);
   font-weight: 500;
   line-height: 1rem;
@@ -869,30 +842,103 @@ dialog form {
 .palettes button[aria-pressed="true"] {
   border-color: var(--accent);
 }
-.label {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--t-caption);
+/* Selected is a tick and a border, not colour alone. */
+.palettes i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.palettes button[aria-pressed="true"] i::after {
+  content: "✓";
+  color: var(--on-accent);
 }
 #tunes {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-block: var(--s1) var(--s2);
+  margin-top: var(--s1);
 }
 #tunes button {
-  font-size: var(--t-caption);
+  font-size: var(--t-support);
 }
 #feedback label {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--s2);
   min-height: var(--s6);
 }
 #feedback input {
-  accent-color: var(--accent);
+  appearance: none;
+  flex: none;
+  width: var(--s6);
+  height: 1.75rem;
+  margin: 0;
+  border: 1px solid var(--muted-text);
+  border-radius: 999px;
+  background: radial-gradient(circle closest-side, var(--muted-text) 72%, transparent 76%) left /
+    1.625rem 100% no-repeat;
+  cursor: pointer;
 }
-#feedback input[type="checkbox"] {
-  width: 1.5rem;
-  height: 1.5rem;
+#feedback input:checked {
+  border-color: var(--accent);
+  background: radial-gradient(circle closest-side, var(--on-accent) 72%, transparent 76%) right /
+      1.625rem 100% no-repeat,
+    var(--accent);
+}
+.note {
+  font-size: var(--t-support);
+}
+
+@media (min-width: 48rem) {
+  body {
+    --gutter: 2rem;
+  }
+  [data-view="home"] {
+    flex: none;
+    margin-block: auto;
+  }
+  /* On a tablet or computer the status screens are a panel in the middle. */
+  .center {
+    flex: 0 1 auto;
+    margin-block: auto;
+    padding: var(--s4) var(--s3) var(--s3);
+    border: 1px solid var(--edge);
+    border-radius: var(--r2);
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    box-shadow: var(--lift);
+  }
+  .center > :first-child {
+    margin-top: 0;
+  }
+  .center > button:first-of-type {
+    margin-top: var(--s3);
+  }
+  body:is([data-screen="offer"], [data-screen="progress"], [data-screen="save"]) {
+    height: 100dvh;
+  }
+  .surface {
+    padding: var(--s2);
+  }
+  dialog {
+    margin: auto;
+    border-bottom: 1px solid var(--edge);
+    border-radius: var(--r2);
+  }
+}
+/* Desktops: the headline stands beside the panel. */
+@media (min-width: 64rem) {
+  body[data-screen="home"] {
+    max-width: 72rem;
+  }
+  body[data-screen="home"] [data-view="home"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30rem;
+    align-content: center;
+    align-items: center;
+    column-gap: var(--s10);
+    padding-bottom: var(--s8);
+  }
 }
 
 @keyframes spin {
@@ -902,6 +948,14 @@ dialog form {
 }
 @keyframes arrive {
   from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes ripple {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 40%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 1.5rem transparent;
+  }
 }
 @keyframes pop {
   from { opacity: 0; transform: scale(0.3); }
@@ -920,7 +974,7 @@ dialog form {
   animation: none !important;
   transition: none !important;
 }
-/* Asked for less transparency: solid surfaces and no ambient light. */
+/* Asked for less transparency, or no blur to be had: solid surfaces. */
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --glass: var(--card);
@@ -928,7 +982,13 @@ dialog form {
     --blur: none;
   }
   body::before {
-    display: none;
+    background: var(--background);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: var(--card);
+    --glass-high: var(--card);
   }
 }
 /* High contrast: keep the progress ring, the slider and the chosen options visible. */
@@ -956,4 +1016,44 @@ dialog form {
   src: url("geist.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
+}
+/* A short screen, such as a phone on its side: the pictures go so that the buttons stay. */
+@media (max-height: 34rem) {
+  .center > :is(.tile, .mark, .ring) {
+    display: none;
+  }
+  .center > .card:has(.rows),
+  .center > .rows {
+    min-height: var(--s6);
+  }
+  .center {
+    padding: var(--s1) var(--s3);
+  }
+  .center > h2,
+  .center > p {
+    margin-block: 0;
+  }
+  .center > button,
+  .center > button:first-of-type ~ button {
+    min-height: var(--s6);
+  }
+  .center > button:first-of-type {
+    margin-top: var(--s1);
+  }
+  .center > button ~ button {
+    margin-top: var(--s-half);
+  }
+  .center > .card:has(.rows),
+  .center > .rows {
+    flex-shrink: 1;
+    margin-block: var(--s-half);
+  }
+  body:is([data-screen="offer"], [data-screen="progress"], [data-screen="save"]) {
+    padding-bottom: var(--s1);
+  }
+  body[data-screen="progress"] .center > .ring {
+    display: grid;
+    width: var(--s10);
+    height: var(--s10);
+  }
 }

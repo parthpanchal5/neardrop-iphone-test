@@ -1,0 +1,83 @@
+/* The five themes of the phone page and the Windows app; Lunar is the default. Each has a light and a dark side, a sky
+   behind the page and two hues of ambient light. */
+:root {
+  color-scheme: light dark;
+  /* Shared by every theme. */
+  --error: light-dark(#b3261e, #ff99a4);
+  --warning: light-dark(#8a5200, #f5b955);
+  --success: light-dark(#176b41, #5fd598);
+  --info: light-dark(#1d5fa8, #8cc4ff);
+}
+:root,
+[data-palette="lunar"] {
+  --background: light-dark(#f6f6f9, #0e0f15);
+  --sky: light-dark(#ecebf7, #141522);
+  --card: light-dark(#ffffff, #181a23);
+  --text: light-dark(#17182a, #f4f4f8);
+  --muted-text: light-dark(#55566a, #b4b5c6);
+  --border: light-dark(#e3e3ec, #2b2d3a);
+  --accent: light-dark(#4a43b5, #b9adff);
+  --on-accent: light-dark(#ffffff, #16123a);
+  --accent-fill: var(--accent);
+  --glow: #8b7bff;
+  --glow-2: #4a5ad8;
+}
+[data-palette="eclipse"] {
+  --background: light-dark(#f5f5f6, #0d0e10);
+  --sky: light-dark(#ebecee, #141518);
+  --card: light-dark(#ffffff, #191b1e);
+  --text: light-dark(#15171a, #f4f5f6);
+  --muted-text: light-dark(#55585e, #b3b7bd);
+  --border: light-dark(#e2e3e6, #2d2f34);
+  --accent: light-dark(#33373e, #d5d9df);
+  --on-accent: light-dark(#ffffff, #121417);
+  --accent-fill: var(--accent);
+  --glow: #a3aab5;
+  --glow-2: #5f6772;
+}
+[data-palette="aurora"] {
+  --background: light-dark(#f5f8f6, #0b100e);
+  --sky: light-dark(#e7f2ec, #0f1a15);
+  --card: light-dark(#ffffff, #151d19);
+  --text: light-dark(#111d17, #f1f7f4);
+  --muted-text: light-dark(#4d5b53, #a9bcb2);
+  --border: light-dark(#e0e8e3, #27332d);
+  --accent: light-dark(#165f3f, #8ae6b8);
+  --on-accent: light-dark(#ffffff, #062a19);
+  --accent-fill: var(--accent);
+  --glow: #3ecf8e;
+  --glow-2: #1f8f86;
+}
+[data-palette="glacier"] {
+  --background: light-dark(#f5f8fb, #0b0f14);
+  --sky: light-dark(#e6f0f9, #101822);
+  --card: light-dark(#ffffff, #161d26);
+  --text: light-dark(#111d29, #f2f6fa);
+  --muted-text: light-dark(#4c5a68, #abbac9);
+  --border: light-dark(#dfe7ee, #29333f);
+  --accent: light-dark(#1b5b8f, #9fd3f5);
+  --on-accent: light-dark(#ffffff, #082235);
+  --accent-fill: var(--accent);
+  --glow: #7cc4ff;
+  --glow-2: #4a86d0;
+}
+[data-palette="solstice"] {
+  --background: light-dark(#f9f7f2, #110f0b);
+  --sky: light-dark(#f2ebdd, #1a1610);
+  --card: light-dark(#fffdf9, #1d1a15);
+  --text: light-dark(#26201a, #f8f4ec);
+  --muted-text: light-dark(#62584a, #c2b8a4);
+  --border: light-dark(#e9e3d6, #353025);
+  --accent: light-dark(#7c5016, #ebcf9a);
+  --on-accent: light-dark(#ffffff, #2e1f06);
+  --accent-fill: var(--accent);
+  --glow: #e3b665;
+  --glow-2: #b9783c;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

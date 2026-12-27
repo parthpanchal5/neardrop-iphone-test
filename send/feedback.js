@@ -132,7 +132,8 @@ const played = new Set();
 export function unlock() {
   try {
     audio ??= new (globalThis.AudioContext ?? globalThis.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume().catch(() => {});
+    // Safari also reports "interrupted" after a call or a spell in the background.
+    if (audio.state !== "running") audio.resume().catch(() => {});
   } catch {
     audio = null;
   }

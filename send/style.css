@@ -307,6 +307,17 @@ body:is([data-screen="offer"], [data-screen="progress"], [data-screen="save"]) m
   border-radius: 50%;
   background: var(--card);
 }
+.head[data-link] .device {
+  --link: var(--success);
+  border: 1px solid color-mix(in srgb, var(--link) 55%, transparent);
+  box-shadow:
+    0 0 6px 0 color-mix(in srgb, var(--link) 30%, transparent),
+    0 0 18px 2px color-mix(in srgb, var(--link) 22%, transparent),
+    0 0 36px 6px color-mix(in srgb, var(--link) 14%, transparent);
+}
+.head[data-link="lost"] .device {
+  --link: var(--error);
+}
 .device .icon {
   width: var(--s6);
   height: var(--s6);
@@ -341,7 +352,7 @@ body:is([data-screen="offer"], [data-screen="progress"], [data-screen="save"]) m
   width: var(--s1);
   height: var(--s1);
   border-radius: 50%;
-  background: var(--warning);
+  background: var(--error);
 }
 .head button {
   margin-top: var(--s1);

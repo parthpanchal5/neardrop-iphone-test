@@ -165,6 +165,8 @@ function home() {
   const lost = twoWay && !listening;
   $("pc-state").textContent = !twoWay ? "Ready" : lost ? "Not connected" : "Connected";
   $("pc-check").hidden = !listening;
+  // Green around the computer while it can be reached, red once it cannot.
+  $("pc-name").closest(".head").dataset.link = lost ? "lost" : "on";
   $("reconnect").hidden = !lost;
   $("ready").hidden = !files.length;
   $("add").hidden = !files.length;
@@ -688,7 +690,9 @@ document.addEventListener("visibilitychange", comeBack);
 addEventListener("online", comeBack);
 
 // Sounds and vibration. Browsers allow audio only after a tap or key press.
+// A finger counts as a tap only once it lifts, so phones need "click"; a mouse counts on the way down.
 addEventListener("pointerdown", unlock);
+addEventListener("click", unlock, true);
 addEventListener("keydown", unlock);
 apply();
 const preferences = loadPreferences();
@@ -724,6 +728,7 @@ for (const [tune, name] of TUNES) {
     for (const other of $("tunes").children) {
       other.setAttribute("aria-pressed", String(other === button));
     }
+    unlock();
     feedback("connectionSuccess");
   });
   $("tunes").append(button);

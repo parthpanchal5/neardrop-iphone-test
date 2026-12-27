@@ -1,4 +1,5 @@
-/* Colour palettes, chosen in Settings. Each has a light and a dark side. */
+/* Five colour palettes, chosen in Settings. Each has a light and a dark side, and two hues of
+   ambient light. */
 :root {
   color-scheme: light dark;
   --error: light-dark(#b3261e, #ff99a4);
@@ -8,103 +9,96 @@
   --background: light-dark(#f5f5f7, #111216);
   --card: light-dark(#ffffff, #1c1e24);
   --text: light-dark(#1d1d1f, #f5f5f7);
-  --muted: light-dark(#64646b, #b6bac5);
+  --muted: light-dark(#55555e, #b6bac5);
   --border: light-dark(#dde2ef, #343743);
-  --hero: light-dark(#1d1d1f, #262830);
+  --hero: light-dark(#12163a, #171b33);
   --accent-fill: light-dark(#3458f5, #8599ff);
   --on-accent: light-dark(#ffffff, #0b0d12);
   --accent: light-dark(#3458f5, #8599ff);
+  --glow: #5b7cff;
+  --glow-2: #9b6bff;
 }
 [data-palette="green"] {
-  --background: light-dark(#f2f2f4, #101412);
+  --background: light-dark(#f2f4f3, #101412);
   --card: light-dark(#ffffff, #1b211e);
   --text: light-dark(#111113, #f1f5f3);
-  --muted: light-dark(#5b5b63, #a9b6af);
-  --border: light-dark(#ececef, #2b332f);
-  --hero: light-dark(#111113, #24302a);
-  --accent-fill: light-dark(#1d7a4c, #7ee2a8);
+  --muted: light-dark(#505a55, #a9b6af);
+  --border: light-dark(#e3e9e6, #2b332f);
+  --hero: light-dark(#0c2a1d, #12291e);
+  --accent-fill: light-dark(#1a7046, #7ee2a8);
   --on-accent: light-dark(#ffffff, #062b18);
-  --accent: light-dark(#1d7a4c, #7ee2a8);
-}
-[data-palette="indigo"] {
-  --background: light-dark(#f2f2fa, #0f0f1a);
-  --card: light-dark(#ffffff, #1b1b2b);
-  --text: light-dark(#14142b, #eeeefc);
-  --muted: light-dark(#5c5c74, #adadc8);
-  --border: light-dark(#ececf4, #2c2c42);
-  --hero: light-dark(#1e1b4b, #2a2763);
-  --accent-fill: light-dark(#4f46e5, #a5b4fc);
-  --on-accent: light-dark(#ffffff, #17143f);
-  --accent: light-dark(#4f46e5, #a5b4fc);
+  --accent: light-dark(#1a7046, #7ee2a8);
+  --glow: #2fbf78;
+  --glow-2: #2aa9b8;
 }
 [data-palette="coral"] {
   --background: light-dark(#fbf3f0, #160f0d);
   --card: light-dark(#ffffff, #241a17);
   --text: light-dark(#27140f, #faefeb);
-  --muted: light-dark(#73605a, #c2ada6);
+  --muted: light-dark(#6a5750, #c2ada6);
   --border: light-dark(#f1e7e3, #3a2b26);
-  --hero: light-dark(#3b1a12, #4a2317);
-  --accent-fill: light-dark(#c2410c, #fdba8c);
+  --hero: light-dark(#3b1a12, #3a1c14);
+  --accent-fill: light-dark(#b23b0a, #fdba8c);
   --on-accent: light-dark(#ffffff, #3d1404);
-  --accent: light-dark(#c2410c, #fdba8c);
-}
-[data-palette="blue"] {
-  --background: light-dark(#f0f5fc, #0c111a);
-  --card: light-dark(#ffffff, #171f2e);
-  --text: light-dark(#0b1a30, #eaf1fb);
-  --muted: light-dark(#53627a, #a5b4cb);
-  --border: light-dark(#e6edf7, #263246);
-  --hero: light-dark(#1d4ed8, #1e3a8a);
-  --accent-fill: light-dark(#1d4ed8, #93b4ff);
-  --on-accent: light-dark(#ffffff, #0a1f52);
-  --accent: light-dark(#1d4ed8, #93b4ff);
+  --accent: light-dark(#b23b0a, #fdba8c);
+  --glow: #ff7a45;
+  --glow-2: #e0457b;
 }
 [data-palette="plum"] {
   --background: light-dark(#f8f1fa, #140f17);
   --card: light-dark(#ffffff, #221a27);
   --text: light-dark(#24122b, #f8f2fa);
-  --muted: light-dark(#6c5a73, #b7a9bd);
+  --muted: light-dark(#63516a, #b7a9bd);
   --border: light-dark(#efe5f2, #342a3a);
-  --hero: light-dark(#4a1d5c, #4a1d5c);
+  --hero: light-dark(#321240, #2e1539);
   --accent-fill: light-dark(#86269e, #e9a8f5);
   --on-accent: light-dark(#ffffff, #2a0c33);
   --accent: light-dark(#86269e, #e9a8f5);
-}
-[data-palette="sky"] {
-  --background: light-dark(#eef7fc, #0a1120);
-  --card: light-dark(#ffffff, #152036);
-  --text: light-dark(#08212f, #eff6ff);
-  --muted: light-dark(#4a6577, #9fb0cc);
-  --border: light-dark(#e2eff7, #263450);
-  --hero: light-dark(#0c3b57, #1b3358);
-  --accent-fill: light-dark(#0369a1, #7dd3fc);
-  --on-accent: light-dark(#ffffff, #06283d);
-  --accent: light-dark(#0369a1, #7dd3fc);
+  --glow: #c253e0;
+  --glow-2: #6d5cff;
 }
 [data-palette="ink"] {
-  --background: light-dark(#ffffff, #0a0a0a);
-  --card: light-dark(#f4f4f5, #1a1a1c);
+  --background: light-dark(#f4f4f5, #0a0a0a);
+  --card: light-dark(#ffffff, #1a1a1c);
   --text: light-dark(#0a0a0a, #fafafa);
-  --muted: light-dark(#5f5f66, #a1a1aa);
+  --muted: light-dark(#52525a, #a1a1aa);
   --border: light-dark(#e4e4e7, #2c2c30);
-  --hero: light-dark(#0a0a0a, #26262a);
+  --hero: light-dark(#0a0a0a, #18181b);
   --accent-fill: light-dark(#0a0a0a, #fafafa);
   --on-accent: light-dark(#ffffff, #0a0a0a);
   --accent: light-dark(#0a0a0a, #fafafa);
+  --glow: #8b8b96;
+  --glow-2: #5c5c66;
 }
-[data-palette="lime"] {
-  --background: light-dark(#f5f7ee, #0c0c0e);
-  --card: light-dark(#ffffff, #1c1c20);
-  --text: light-dark(#161a0c, #fafafa);
-  --muted: light-dark(#5d634c, #a1a1aa);
-  --border: light-dark(#e8ecdc, #2a2a31);
-  --hero: light-dark(#1f260d, #26262c);
-  --accent-fill: light-dark(#4d7c0f, #c8f560);
-  --on-accent: light-dark(#ffffff, #1a2404);
-  --accent: light-dark(#4d7c0f, #c8f560);
-}
+
+/* Scales. Spacing is on an 8-point grid (4 only as a half step inside a control).
+   Type: 13, 15, 17, 22, 28, 40. */
 :root {
-  --soft: color-mix(in srgb, var(--accent) 13%, var(--card));
+  --s-half: 0.25rem;
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s6: 3rem;
+  --t-caption: 0.8125rem;
+  --t-body: 0.9375rem;
+  --t-action: 1.0625rem;
+  --t-title: 1.375rem;
+  --t-hero: 1.75rem;
+  --t-display: 2.5rem;
+  --r1: 1rem;
+  --r2: 1.5rem;
+  --r3: 2rem;
+  --gutter: 1.5rem;
+  --top: max(1rem, env(safe-area-inset-top));
+
+  --soft: color-mix(in srgb, var(--accent) 14%, var(--card));
+  /* Glass: two layers. Surfaces rest on the light; bars and sheets float above them. */
+  --glass: color-mix(in srgb, var(--card) 68%, transparent);
+  --glass-high: color-mix(in srgb, var(--card) 84%, transparent);
+  --edge: light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 10%));
+  --lift: 0 0.5rem 1.5rem light-dark(rgb(20 20 40 / 8%), rgb(0 0 0 / 32%));
+  --blur: blur(24px) saturate(160%);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -118,71 +112,102 @@
 [hidden] {
   display: none !important;
 }
+html {
+  background: var(--background);
+}
 body {
   display: flex;
   flex-direction: column;
   margin: 0 auto;
   max-width: 30rem;
   min-height: 100dvh;
-  padding: max(0.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
-    max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
-  background: var(--background);
+  padding: var(--top) max(var(--gutter), env(safe-area-inset-right)) max(var(--s3), env(safe-area-inset-bottom))
+    max(var(--gutter), env(safe-area-inset-left));
   color: var(--text);
-  font: 1.0625rem/1.45 -apple-system, "Segoe UI Variable Text", system-ui, sans-serif;
+  font: var(--t-body) / 1.5rem Geist, -apple-system, "Segoe UI Variable Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* Ambient light: two soft pools of the palette's colour behind everything. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(28rem 24rem at 100% 8%, color-mix(in srgb, var(--glow) 24%, transparent), transparent 70%),
+    radial-gradient(32rem 28rem at 0% 88%, color-mix(in srgb, var(--glow-2) 20%, transparent), transparent 70%);
 }
 header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding-bottom: 1.25rem;
-}
-.gear {
-  width: 1.375rem;
-  height: 1.375rem;
-  fill: currentColor;
-}
-#more {
-  min-width: 2.75rem;
-  padding: 0;
+  gap: var(--s1);
+  height: var(--s6);
+  margin-bottom: var(--s2);
 }
 .logo {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: var(--s4);
+  height: var(--s4);
 }
 .logo .ribbon {
-  fill: #6942E8;
+  fill: #6942e8;
 }
 .logo .stem {
-  fill: light-dark(#19152A, #F4F0FF);
+  fill: light-dark(#19152a, #f4f0ff);
+}
+.gear {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
 }
 h1 {
   margin: 0 auto 0 0;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
+  font-size: var(--t-action);
+  font-weight: 600;
 }
 h2 {
-  margin: 1.5rem 0 0.75rem;
-  font-size: 1.25rem;
+  margin: var(--s3) 0 var(--s1);
+  font-size: var(--t-hero);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 h2:focus {
   outline: none;
 }
-p {
-  margin: 0.5rem 0;
+h3 {
+  margin: var(--s3) 0 var(--s1);
+  color: var(--muted);
+  font-size: var(--t-caption);
+  font-weight: 500;
+  line-height: 1rem;
 }
+p {
+  margin: var(--s1) 0;
+}
+.note,
+small {
+  color: var(--muted);
+  font-size: var(--t-caption);
+  line-height: 1.25rem;
+}
+
 button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--card);
+  gap: var(--s1);
+  min-height: var(--s6);
+  padding: 0 var(--s3);
+  border: 1px solid var(--edge);
+  border-radius: var(--r1);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   color: inherit;
   font: inherit;
   font-weight: 600;
@@ -192,10 +217,12 @@ button {
 button:active {
   transform: scale(0.98);
 }
+/* One filled button to a screen: the next thing to do. */
 button.primary {
   border-color: transparent;
   background: var(--accent-fill);
   color: var(--on-accent);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--glow) 36%, transparent);
 }
 button.soft {
   border-color: transparent;
@@ -203,12 +230,12 @@ button.soft {
   color: var(--accent);
 }
 button.quiet {
-  min-height: 2.75rem;
-  padding: 0 0.9rem;
+  padding: 0 var(--s2);
   border-color: transparent;
   background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   color: inherit;
-  font-size: 0.9375rem;
 }
 button:disabled {
   opacity: 0.45;
@@ -217,6 +244,13 @@ button:disabled {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+#more {
+  width: var(--s6);
+  padding: 0;
+  border-radius: 50%;
+  border-color: var(--edge);
+  background: var(--glass);
+}
 .sr {
   position: absolute;
   width: 1px;
@@ -224,10 +258,12 @@ button:disabled {
   overflow: hidden;
   clip-path: inset(50%);
 }
-.note,
-small {
-  color: var(--muted);
-  font-size: 0.9375rem;
+
+main,
+[data-view="home"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 .center {
   display: flex;
@@ -240,60 +276,140 @@ small {
   align-self: stretch;
 }
 .center > button {
-  margin-top: 0.75rem;
+  margin-top: var(--s2);
+  min-height: 3.5rem;
+  font-size: var(--t-action);
+}
+.center > button.primary {
+  margin-top: var(--s2);
 }
 .center > h2 {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0;
+}
+[data-view="save"] > button {
+  margin-top: var(--s1);
+}
+[data-view="save"] > .card,
+[data-view="save"] > h2,
+[data-view="offer"] > h2,
+[data-view="offer"] > .card {
+  margin-top: var(--s2);
 }
 .card {
-  margin: 1rem 0 0.25rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: var(--card);
+  margin: var(--s3) 0 0;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--edge);
+  border-radius: var(--r2);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--lift);
   text-align: left;
 }
 .help {
-  padding: 1rem 1rem 1rem 2rem;
+  padding: var(--s2) var(--s2) var(--s2) var(--s4);
   color: var(--muted);
-  font-size: 0.9375rem;
 }
-main,
-[data-view="home"] {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+.help li + li {
+  margin-top: var(--s1);
+}
+
+/* Home. A full-bleed hero names the computer you are sending to. It runs up behind the header. */
+body[data-screen="home"] header {
+  color: #fff;
+}
+body[data-screen="home"] .logo .stem {
+  fill: #f4f0ff;
+}
+body[data-screen="home"] #more {
+  border-color: rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 12%);
 }
 .head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  gap: var(--s2);
+  margin: calc(-1 * (var(--top) + 4rem)) calc(50% - 50vw) 0;
+  padding: calc(var(--top) + 6rem) max(var(--gutter), calc(50vw - 15rem + var(--gutter))) 4.5rem;
+  border-radius: 0 0 var(--r3) var(--r3);
+  background:
+    radial-gradient(20rem 16rem at 88% 24%, color-mix(in srgb, var(--glow) 56%, transparent), transparent 70%),
+    radial-gradient(22rem 16rem at 8% 100%, color-mix(in srgb, var(--glow-2) 40%, transparent), transparent 70%),
+    var(--hero);
+  color: #fff;
 }
 .head > div {
   flex: 1;
   min-width: 0;
 }
+.device {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: var(--r2);
+  background: rgb(255 255 255 / 12%);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: 0 0 2rem color-mix(in srgb, var(--glow) 56%, transparent);
+}
+.device .icon {
+  width: 2rem;
+  height: 2rem;
+}
 .title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+  font-size: var(--t-hero);
+  line-height: 2rem;
 }
 .state {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
+  margin: var(--s-half) 0 0;
+  color: rgb(255 255 255 / 88%);
+  font-size: var(--t-caption);
+  line-height: 1rem;
 }
-.dot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--accent);
+.head .dot {
+  display: none;
+}
+.head button.quiet {
+  flex-basis: calc(100% - 5rem);
+  margin-left: 5rem;
+  border-color: rgb(255 255 255 / 20%);
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+
+.surface {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+/* The three ways to add sit half over the hero, so the glass has something to blur. */
+#choose {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s1);
+  margin-top: -2.5rem;
+}
+#choose button {
+  flex-direction: column;
+  min-height: 6rem;
+  padding: 0 var(--s-half);
+  background: var(--glass-high);
+  border-radius: var(--r2);
+  box-shadow: var(--lift);
+  font-size: var(--t-caption);
+  font-weight: 500;
+  line-height: 1rem;
+  text-wrap: balance;
 }
 
 /* Icons take the colour of the text around them. */
@@ -303,52 +419,37 @@ main,
   flex: none;
   fill: currentColor;
 }
+.pick-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+}
 .tile {
   --tint: var(--accent);
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.875rem;
+  width: var(--s6);
+  height: var(--s6);
+  border-radius: var(--r1);
   background: color-mix(in srgb, var(--tint) 14%, var(--card));
   color: var(--tint);
 }
 .tile.big {
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 1.375rem;
+  width: 5rem;
+  height: 5rem;
+  margin-top: var(--s1);
+  border-radius: var(--r3);
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--glow) 40%, transparent);
 }
 .tile .icon {
-  width: 55%;
-  height: 55%;
+  width: 50%;
+  height: 50%;
 }
-#list:empty {
-  display: none;
-}
-#list {
-  padding: 0.25rem 0.75rem;
-}
-#list li {
-  animation: arrive 0.3s ease-out backwards;
-}
-#list div span,
-#list small {
-  display: block;
-}
-#list div span {
-  font-weight: 600;
-}
-#list button {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
+
 .rows {
   margin-inline: 0;
-  padding-block: 0.25rem;
+  padding-block: var(--s-half);
   list-style: none;
 }
 ul.rows:not(.card) {
@@ -358,8 +459,25 @@ ul.rows:not(.card) {
 .rows li {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.625rem 0;
+  gap: var(--s2);
+  padding: var(--s2) 0;
+}
+.rows li + li {
+  border-top: 1px solid var(--border);
+}
+/* A long name stays on one line and ends in an ellipsis. */
+.rows div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rows div span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
 }
 .rows .done-icon {
   display: none;
@@ -368,22 +486,66 @@ ul.rows:not(.card) {
 .rows li[data-done="true"] .done-icon {
   display: block;
 }
-.rows li + li {
-  border-top: 1px solid var(--border);
-}
-.rows div {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
 .rows img,
 .file-art {
   flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.75rem;
+  width: var(--s6);
+  height: var(--s6);
+  border-radius: var(--s1);
   object-fit: cover;
+}
+#list:empty {
+  display: none;
+}
+/* Before anything is chosen, say what goes here. */
+.empty {
+  display: none;
+}
+#list:empty + .empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-half);
+  margin: 0;
+  padding: var(--s4) var(--s3);
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+.empty strong {
+  color: var(--text);
+  font-size: var(--t-action);
+}
+/* The list keeps its glass without a blur of its own: it scrolls, and blurring it costs frames. */
+ul#list.rows {
+  margin: 0;
+  padding: 0 var(--s2);
+  border: 1px solid var(--edge);
+  border-radius: var(--r2);
+  background: var(--glass);
+  box-shadow: var(--lift);
+}
+#list li {
+  animation: arrive 0.3s ease-out backwards;
+}
+#list div span,
+#list small {
+  display: block;
+}
+#list button {
+  width: var(--s6);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--muted);
+}
+#list button .icon {
+  width: 1rem;
+  height: 1rem;
 }
 .file-art {
   --tint: #6b7570;
@@ -392,7 +554,7 @@ ul.rows:not(.card) {
   justify-content: center;
   background: color-mix(in srgb, var(--tint) 16%, var(--card));
   color: light-dark(color-mix(in srgb, var(--tint) 80%, black), color-mix(in srgb, var(--tint) 45%, white));
-  font-size: 0.6875rem;
+  font-size: var(--t-caption);
   font-style: normal;
   font-weight: 800;
 }
@@ -407,19 +569,23 @@ ul.rows:not(.card) {
 
 .ring {
   position: relative;
-  width: 10rem;
-  height: 10rem;
-  margin-top: 1rem;
+  width: 12rem;
+  height: 12rem;
+  margin-top: var(--s4);
+  border-radius: 50%;
+  box-shadow: 0 0 4rem color-mix(in srgb, var(--glow) 32%, transparent);
 }
 .ring svg {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
+  background: var(--glass);
   transform: rotate(-90deg);
 }
 .ring circle {
   fill: none;
   stroke: var(--soft);
-  stroke-width: 3;
+  stroke-width: 2.5;
 }
 .ring #arc {
   stroke: var(--accent);
@@ -432,7 +598,7 @@ ul.rows:not(.card) {
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 2.25rem;
+  font-size: var(--t-display);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
 }
@@ -442,16 +608,17 @@ ul.rows:not(.card) {
 #stages {
   display: flex;
   align-self: stretch;
-  gap: 4px;
-  margin: 1.25rem 0 0;
+  gap: var(--s-half);
+  margin: var(--s3) 0 0;
   padding: 0;
   list-style: none;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--t-caption);
+  line-height: 1rem;
 }
 #stages li {
   flex: 1;
-  padding-top: 0.35rem;
+  padding-top: var(--s1);
   border-top: 4px solid var(--border);
   border-radius: 2px;
   transition: border-color 0.3s;
@@ -466,11 +633,11 @@ ul.rows:not(.card) {
 }
 .tip {
   align-self: stretch;
-  margin-top: 1.25rem;
-  padding: 0.75rem 1rem;
-  border-radius: 1rem;
-  background: var(--soft);
-  font-size: 0.9375rem;
+  margin-top: var(--s3);
+  padding: var(--s2);
+  border: 1px solid var(--edge);
+  border-radius: var(--r1);
+  background: var(--glass);
 }
 .check,
 .mark {
@@ -482,8 +649,15 @@ ul.rows:not(.card) {
   font-weight: 700;
 }
 .check {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: var(--s4);
+  height: var(--s4);
+}
+.mark {
+  width: 6rem;
+  height: 6rem;
+  margin-top: var(--s2);
+  font-size: var(--t-display);
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--glow) 48%, transparent);
 }
 .mark .icon {
   display: none;
@@ -495,18 +669,13 @@ ul.rows:not(.card) {
 [data-mark="scan"] .if-scan {
   display: block;
 }
-.mark {
-  width: 5rem;
-  height: 5rem;
-  margin-top: 2.5rem;
-  font-size: 2.5rem;
-}
 [data-mark="ok"] {
   animation: pop 0.45s cubic-bezier(0.34, 1.3, 0.5, 1) backwards;
 }
 [data-mark="bad"] {
   background: color-mix(in srgb, var(--error) 16%, var(--card));
   color: var(--error);
+  box-shadow: none;
   animation: shake 0.4s ease-in-out;
 }
 [data-mark="spin"] {
@@ -516,67 +685,223 @@ ul.rows:not(.card) {
   animation: spin 0.9s linear infinite;
 }
 [data-mark="scan"] {
-  border-radius: 1.5rem;
+  border-radius: var(--r3);
   background: var(--soft);
   color: var(--accent);
 }
 
+/* The Send bar stays at the bottom while a long list scrolls behind it, edge to edge. */
+.dock {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s1);
+  margin: auto calc(50% - 50vw) 0;
+  padding: var(--s2) max(var(--gutter), calc(50vw - 15rem + var(--gutter))) max(var(--s2), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--edge);
+  background: var(--glass-high);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+.dock:not(:has(> button:not([hidden]))) {
+  display: none;
+}
+body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
+  padding-bottom: 0;
+}
+#slide-count {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+}
+#add {
+  grid-column: 1;
+  border-color: var(--border);
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+}
+#slide,
+#send {
+  grid-column: 2;
+}
+#send {
+  height: 3.5rem;
+  font-size: var(--t-action);
+}
+#send .icon {
+  width: 1rem;
+  height: 1rem;
+  rotate: -90deg;
+}
+/* Slide to send, shown on iPhone and iPad. */
+#slide p {
+  margin: 0 0 var(--s1);
+  text-align: center;
+}
+#track {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 3.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: var(--t-action);
+  font-weight: 600;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#track span {
+  opacity: calc(1 - var(--slid, 0) * 1.6);
+}
+#knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: var(--s6);
+  height: var(--s6);
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--glow) 56%, transparent);
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.25s;
+}
+#track.held #knob {
+  transition: none;
+  cursor: grabbing;
+}
+/* A keyboard user who tabs to the hidden button gets to see it. */
+#send.sr:focus-visible {
+  position: static;
+  grid-column: 1 / -1;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+#hint:empty {
+  display: none;
+}
+#hint:not(:empty) {
+  margin-top: var(--s2);
+  text-align: center;
+}
+
+/* The settings sheet: the higher layer of glass. */
 dialog {
   width: min(30rem, 100%);
   max-height: 85dvh;
   margin: auto auto 0;
-  padding: 0 1.25rem max(1.25rem, env(safe-area-inset-bottom));
-  border: 0;
-  border-radius: 0.75rem 0.75rem 0 0;
-  background: var(--card);
+  padding: var(--s1) var(--s3) max(var(--s3), env(safe-area-inset-bottom));
+  border: 1px solid var(--edge);
+  border-bottom: 0;
+  border-radius: var(--r3) var(--r3) 0 0;
+  background: var(--glass-high);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   color: var(--text);
 }
 dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: rgb(0 0 0 / 40%);
+}
+dialog h2 {
+  font-size: var(--t-title);
 }
 dialog form {
   display: grid;
-  margin-top: 1rem;
+  margin-top: var(--s3);
 }
 .themes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
-  border-radius: 0.625rem;
-  background: var(--background);
+  gap: var(--s-half);
+  margin-block: var(--s2);
+  padding: var(--s-half);
+  border-radius: var(--r1);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 .themes button {
-  min-height: 2.75rem;
+  padding: 0;
   border: 0;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   background: transparent;
-  font-size: 0.9375rem;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .themes button[aria-pressed="true"] {
   background: var(--card);
   box-shadow: 0 1px 4px rgb(0 0 0 / 18%);
 }
+/* Colour swatches. */
+.palettes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-half);
+  margin-bottom: var(--s3);
+}
+.palettes button {
+  flex-direction: column;
+  gap: var(--s1);
+  min-height: 4.5rem;
+  padding: var(--s1) 0;
+  border: 2px solid transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-size: var(--t-caption);
+  font-weight: 500;
+  line-height: 1rem;
+}
+.palettes i {
+  width: var(--s4);
+  height: var(--s4);
+  border-radius: 50%;
+  background: var(--accent-fill);
+}
+.palettes button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.label {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-caption);
+}
+#tunes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: var(--s1) var(--s2);
+}
+#tunes button {
+  font-size: var(--t-caption);
+}
 #feedback label {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 2.75rem;
+  gap: var(--s2);
+  min-height: var(--s6);
 }
 #feedback input {
   accent-color: var(--accent);
 }
 #feedback input[type="checkbox"] {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
+
 @keyframes spin {
   to {
     rotate: 1turn;
   }
 }
 @keyframes arrive {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(8px); }
 }
 @keyframes pop {
   from { opacity: 0; transform: scale(0.3); }
@@ -595,365 +920,33 @@ dialog form {
   animation: none !important;
   transition: none !important;
 }
-
-/* High contrast: keep the progress ring and the chosen theme visible. */
+/* Asked for less transparency: solid surfaces and no ambient light. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--card);
+    --glass-high: var(--card);
+    --blur: none;
+  }
+  body::before {
+    display: none;
+  }
+}
+/* High contrast: keep the progress ring, the slider and the chosen options visible. */
 @media (forced-colors: active) {
+  body::before {
+    display: none;
+  }
   #arc {
     stroke: Highlight;
+  }
+  #track,
+  #knob {
+    border: 2px solid CanvasText;
   }
   [aria-pressed="true"] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
-}
-
-/* Room to breathe: one 4-8-16-24 rhythm. */
-header {
-  padding-bottom: 1.5rem;
-}
-.head {
-  margin-bottom: 1.25rem;
-}
-.state {
-  margin-top: 0.25rem;
-}
-#list {
-  padding: 0.5rem 1.25rem;
-}
-#list li {
-  gap: 1rem;
-  padding: 1rem 0;
-}
-#hint:not(:empty) {
-  margin-top: 1rem;
-  text-align: center;
-}
-dialog {
-  padding: 0.5rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
-}
-.themes {
-  margin-block: 1.25rem;
-}
-#feedback label {
-  min-height: 3.25rem;
-}
-dialog form {
-  margin-top: 1.5rem;
-}
-/* A long name stays on one line and ends in an ellipsis. */
-.rows div {
-  grid-template-columns: minmax(0, 1fr);
-}
-.rows div span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-/* Slide to send, shown on iPhone and iPad. */
-#slide p {
-  margin: 0 0 0.5rem;
-  text-align: center;
-}
-#track {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 3.75rem;
-  margin-bottom: 1rem;
-  border-radius: 999px;
-  background: var(--soft);
-  color: var(--accent);
-  font-weight: 600;
-  user-select: none;
-  -webkit-user-select: none;
-}
-#track span {
-  opacity: calc(1 - var(--slid, 0) * 1.6);
-}
-#knob {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: var(--accent-fill);
-  color: var(--on-accent);
-  font-size: 1.5rem;
-  cursor: grab;
-  touch-action: none;
-  transition: transform 0.25s;
-}
-#track.held #knob {
-  transition: none;
-  cursor: grabbing;
-}
-/* A keyboard user who tabs to the hidden button gets to see it. */
-#send.sr:focus-visible {
-  position: static;
-  width: auto;
-  height: auto;
-  clip-path: none;
-}
-@media (forced-colors: active) {
-  #track,
-  #knob {
-    border: 2px solid CanvasText;
-  }
-}
-
-/* Home: the PC, three ways to add, the list, then Send with a plus beside it. */
-.head {
-  gap: 0.75rem;
-  padding: 1rem;
-  border-radius: 1.5rem;
-  background: var(--hero);
-  color: #fff;
-}
-.device {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.875rem;
-  background: rgb(255 255 255 / 14%);
-}
-.device .icon {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-.head .state {
-  color: rgb(255 255 255 / 85%);
-}
-.head .dot {
-  background: #7ee2a8;
-}
-.head button.quiet {
-  color: #fff;
-}
-.surface {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-#choose {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-#choose button {
-  flex-direction: column;
-  gap: 0.5rem;
-  min-height: 6rem;
-  padding: 0 0.25rem;
-  border: 0;
-  border-radius: 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-.pick-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--accent);
-}
-h3 {
-  margin: 1.5rem 0 0.5rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-#list {
-  margin: 0;
-  padding: 0 1rem;
-  border-radius: 1.5rem;
-  background: var(--card);
-}
-#list .file-art {
-  background: var(--background);
-}
-.card {
-  border: 0;
-  border-radius: 1.25rem;
-}
-.dock {
-  position: sticky;
-  bottom: max(0.75rem, env(safe-area-inset-bottom));
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: auto;
-  padding-top: 1rem;
-}
-#slide-count {
-  grid-column: 1 / -1;
-  margin: 0;
-  text-align: center;
-}
-#add {
-  grid-column: 1;
-  width: 3.75rem;
-  height: 3.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 1.25rem;
-}
-#slide,
-#send {
-  grid-column: 2;
-}
-#send {
-  height: 3.75rem;
-  border-radius: 1.25rem;
-}
-#track {
-  margin: 0;
-  background: var(--card);
-}
-#send.sr:focus-visible {
-  grid-column: 1 / -1;
-}
-button.primary {
-  border-radius: 1rem;
-}
-
-/* Colour swatches in Settings. */
-.palettes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-.palettes button {
-  flex-direction: column;
-  gap: 0.375rem;
-  min-height: 4rem;
-  padding: 0.5rem 0;
-  border: 2px solid transparent;
-  border-radius: 1rem;
-  background: transparent;
-  color: inherit;
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-.palettes i {
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: var(--accent-fill);
-}
-.palettes button[aria-pressed="true"] {
-  border-color: var(--accent);
-}
-@media (forced-colors: active) {
-  .palettes button[aria-pressed="true"] {
-    border-color: Highlight;
-  }
-}
-#more {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  border-radius: 50%;
-  background: var(--card);
-}
-.head .state {
-  color: #7ee2a8;
-}
-
-/* Type and spacing as in the approved mockup: 17 name, 18 device, 15 body, 13 captions, 16 action. */
-body {
-  padding: max(1.5rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
-    max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
-  font-family: Geist, -apple-system, "Segoe UI Variable Text", system-ui, sans-serif;
-  font-size: 0.9375rem;
-  -webkit-font-smoothing: antialiased;
-}
-header {
-  padding-bottom: 1.5rem;
-}
-h1 {
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-.gear {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-.head {
-  margin-bottom: 1.5rem;
-}
-.head .title {
-  font-size: 1.125rem;
-}
-.state,
-.head .state {
-  margin-top: 0.125rem;
-  font-size: 0.8125rem;
-}
-.head .dot {
-  display: none;
-}
-#choose button {
-  font-size: 0.8125rem;
-}
-h3 {
-  margin-bottom: 0.375rem;
-  font-size: 0.8125rem;
-}
-#list li {
-  gap: 0.75rem;
-  padding: 0.75rem 0;
-}
-.rows div span,
-#list div span {
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-small,
-.note {
-  font-size: 0.8125rem;
-}
-#list button {
-  color: var(--muted);
-}
-#list button .icon {
-  width: 1rem;
-  height: 1rem;
-}
-#send,
-#track,
-.center > button {
-  font-size: 1rem;
-  font-weight: 600;
-}
-#send,
-#add {
-  height: 3.5rem;
-}
-#add {
-  width: 3.5rem;
-  border-radius: 1rem;
-}
-#send {
-  gap: 0.5rem;
-  border-radius: 1rem;
-}
-#send .icon {
-  width: 1rem;
-  height: 1rem;
-  rotate: -90deg;
-}
-#track {
-  height: 3.5rem;
-}
-#knob {
-  width: 3rem;
-  height: 3rem;
-  font-size: 1.25rem;
 }
 
 /* Geist (SIL OFL 1.1, see geist-LICENSE.txt), served with the page. Latin only: other scripts use
@@ -963,35 +956,4 @@ small,
   src: url("geist.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
-}
-
-/* The Send bar stays at the bottom while a long list scrolls behind it, so it needs its own solid
-   ground, edge to edge, above the rows. */
-.dock {
-  z-index: 1;
-  bottom: 0;
-  margin-inline: calc(-1 * max(1.25rem, env(safe-area-inset-left)));
-  padding: 0.75rem max(1.25rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom))
-    max(1.25rem, env(safe-area-inset-left));
-  background: var(--background);
-}
-.dock:not(:has(> button:not([hidden]))) {
-  display: none;
-}
-body:has([data-view="home"]:not([hidden]) #add:not([hidden])) {
-  padding-bottom: 0;
-}
-
-#tunes {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-block: 0.25rem 0.75rem;
-}
-#tunes button {
-  padding: 0;
-  font-size: 0.8125rem;
-}
-.label {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
 }

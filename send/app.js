@@ -33,6 +33,9 @@ const $ = (id) => document.getElementById(id);
 const IOS =
   /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+// Connection advice differs: only the lines for this kind of device are shown.
+for (const line of document.querySelectorAll("[data-for]"))
+  line.hidden = line.dataset.for !== (IOS ? "ios" : "other");
 
 // Only private IPv4 addresses: a crafted link must not point this page anywhere else.
 const privateAddress =
@@ -214,7 +217,9 @@ function open() {
 
 async function dial() {
   if (!("WebTransport" in window)) {
-    throw new Error("This browser is too old. Update iOS to 26.4 or later.");
+    throw new Error(
+      IOS ? "This browser is too old. Update iOS to 26.4 or later." : "This browser is too old. Update it and try again.",
+    );
   }
   const fromHex = (h) => Uint8Array.from(h.match(/../g), (pair) => parseInt(pair, 16));
   note("Opening a connection pinned to the PC's certificate");
@@ -254,7 +259,9 @@ const hello = (purpose) =>
         ? "iPhone"
         : /iPad/.test(navigator.userAgent)
           ? "iPad"
-          : "Phone browser",
+          : /Android/.test(navigator.userAgent)
+            ? "Android phone"
+            : "Phone browser",
       platform: "browser",
       listen_port: 0,
     },
@@ -443,6 +450,7 @@ function saveScreen() {
   $("share").textContent = media.length === 1 ? "Save photo" : "Save photos";
   $("discard").textContent = "Done";
   delete $("discard").dataset.saved;
+  $("download").textContent = IOS ? "Save to Files" : "Save files";
   say(`${count(received)} ready to save.`);
   screen("save");
 }

@@ -49,8 +49,15 @@
 }
 html {
   background: var(--background);
+  /* A pull or a rubber band would reload the page and lose the chosen files. */
+  overscroll-behavior: none;
+  /* Every control has its own pressed state. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 body {
+  overscroll-behavior: none;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
@@ -149,6 +156,10 @@ button {
   font-size: var(--t-button);
   font-weight: 500;
   touch-action: manipulation;
+  /* Holding a control does not select its label; file names stay selectable. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   transition: transform 0.12s;
 }
 button:active {
@@ -416,7 +427,10 @@ body:is([data-screen="offer"], [data-screen="progress"], [data-screen="save"]) m
   left: var(--s7);
   border-top: 1px solid var(--border);
 }
-@media (hover: hover) {
+#choose button:active {
+  background: var(--soft);
+}
+@media (hover: hover) and (pointer: fine) {
   #choose button:hover {
     background: var(--soft);
   }
@@ -778,6 +792,7 @@ dialog {
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
   color: var(--text);
+  overscroll-behavior: contain;
 }
 dialog::backdrop {
   background: rgb(0 0 0 / 40%);
@@ -876,6 +891,9 @@ dialog form {
   justify-content: space-between;
   gap: var(--s2);
   min-height: var(--s6);
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 #feedback input {
   appearance: none;

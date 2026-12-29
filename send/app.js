@@ -691,6 +691,8 @@ addEventListener("online", comeBack);
 
 // Sounds and vibration. Browsers allow audio only after a tap or key press.
 // A finger counts as a tap only once it lifts, so phones need "click"; a mouse counts on the way down.
+// iOS Safari shows :active only on a page that listens for touches.
+addEventListener("touchstart", () => {}, { passive: true });
 addEventListener("pointerdown", unlock);
 addEventListener("click", unlock, true);
 addEventListener("keydown", unlock);
@@ -749,7 +751,18 @@ function theme(choice) {
   for (const button of document.querySelectorAll("[data-theme-choice]")) {
     button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice));
   }
+  tint();
 }
+// The browser's own bars take the colour at the top of the page.
+function tint() {
+  const probe = document.body.appendChild(document.createElement("i"));
+  probe.hidden = true;
+  probe.style.color = "var(--sky)";
+  const sky = getComputedStyle(probe).color;
+  probe.remove();
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = sky;
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tint);
 let chosenTheme = "system";
 try {
   chosenTheme = localStorage.getItem(THEME) ?? chosenTheme;
@@ -802,6 +815,7 @@ function palette(choice) {
   for (const button of swatches) {
     button.setAttribute("aria-pressed", String(button.dataset.paletteChoice === choice));
   }
+  tint();
   return choice;
 }
 let chosenPalette = "lunar";
